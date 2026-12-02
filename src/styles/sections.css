@@ -1,0 +1,652 @@
+/*
+ * The bays below the first viewport. Each is a tier of the same window: lights of unequal
+ * size, mullions that do not line up from tier to tier, colour owning whole lights.
+ */
+
+/* Quiet tier: one statement on cobalt, a sliver of amber, the spec schedule on clear. */
+.bay--statement {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 0.55fr) minmax(0, 4.45fr);
+}
+
+.statement {
+  display: grid;
+  align-content: end;
+  gap: var(--s-5);
+  min-height: clamp(20rem, 36vw, 28rem);
+  padding: var(--s-9) var(--pad) var(--s-7);
+}
+
+.statement h2 {
+  font-size: clamp(1.75rem, 0.9rem + 3.1vw, 3.75rem);
+  font-stretch: 138%;
+}
+
+.statement p {
+  max-width: 50ch;
+  color: var(--ink-soft);
+  font-size: clamp(1.0625rem, 0.95rem + 0.45vw, 1.25rem);
+}
+
+.schedule {
+  display: grid;
+  align-content: end;
+  padding: var(--s-7) var(--pad) var(--s-6);
+}
+
+.schedule > div {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 0.8fr) minmax(0, 1.2fr);
+  align-items: baseline;
+  gap: var(--s-4);
+  padding-block: var(--s-4);
+  border-top: 1px solid var(--rule);
+}
+
+.schedule dt {
+  font-family: var(--font-letter);
+  font-size: 1rem;
+  font-weight: 580;
+  font-stretch: 125%;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.schedule dd {
+  color: var(--ink-soft);
+}
+
+/* Dense tier: four capabilities, each a copy light over a close-up cut from the app. */
+.bay--features {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.features-head {
+  display: grid;
+  grid-column: 1 / span 5;
+  align-content: end;
+  gap: var(--s-5);
+  padding: var(--s-8) var(--pad) var(--s-6);
+}
+
+.features-head p {
+  color: var(--ink-soft);
+  font-size: 1.0625rem;
+}
+
+.feature {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--came);
+  min-width: 0;
+}
+
+.feature--panes {
+  grid-column: 6 / -1;
+  grid-template-rows: none;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
+.feature--projects {
+  grid-column: 1 / span 3;
+}
+
+.feature--flows {
+  grid-column: 4 / span 5;
+}
+
+.feature--notes {
+  grid-column: 9 / -1;
+}
+
+.feature--panes .feature-copy {
+  align-content: end;
+}
+
+.feature-copy {
+  display: grid;
+  align-content: start;
+  gap: var(--s-3);
+  padding: var(--s-6) var(--pad-tight) var(--s-5);
+}
+
+.feature-copy p {
+  color: var(--ink-soft);
+}
+
+/* A close-up: the app's own surface, colours and type, seen through the light. */
+.feature-view {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  background: var(--app-panel);
+  color: var(--app-text);
+  color-scheme: dark;
+  font-family: var(--font-app);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.view-panes {
+  align-content: stretch;
+  grid-template-rows: minmax(9rem, 1fr) auto;
+  background: var(--app-bg);
+}
+
+.view-split {
+  display: grid;
+  grid-template: 1.4fr 1fr / 1.15fr 1fr;
+  gap: 0.375rem;
+  padding: 0.5rem;
+}
+
+.view-split .app-pane:first-child {
+  grid-row: 1 / -1;
+}
+
+.view-split .app-pane {
+  min-height: 3.25rem;
+}
+
+.view-keys {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--app-border);
+  background: var(--app-panel);
+}
+
+.view-keys > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: 0.5rem 0.75rem;
+  border-top: 1px solid var(--app-border);
+}
+
+.view-keys > div:first-child {
+  border-top: 0;
+}
+
+.view-keys dt {
+  display: flex;
+  flex: none;
+  gap: 0.25rem;
+  color: var(--app-text);
+}
+
+.view-keys dd {
+  color: var(--app-muted);
+  text-align: right;
+}
+
+.view-keys-note {
+  max-width: none;
+  padding: 0.5rem 0.75rem 0.625rem;
+  border-top: 1px solid var(--app-border);
+  color: var(--app-muted);
+  font-size: 0.75rem;
+}
+
+.view-tree {
+  padding-bottom: 0.5rem;
+}
+
+.view-flows {
+  gap: 0;
+  padding: 0.25rem 0.75rem 0.75rem;
+}
+
+.view-flows > div {
+  display: grid;
+  grid-template-columns: minmax(9.5rem, auto) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s-4);
+  padding-block: 0.5rem;
+  border-top: 1px solid var(--app-border);
+}
+
+.view-flows > div:first-child {
+  border-top: 0;
+}
+
+.view-flows dd {
+  color: #b9bcc6;
+  font-size: 0.8125rem;
+  text-wrap: balance;
+}
+
+.view-notes .app-note {
+  min-height: 5rem;
+}
+
+.view-notes-foot {
+  max-width: none;
+  padding: 0.5rem 0.75rem 0.625rem;
+  border-top: 1px solid var(--app-border);
+  color: var(--app-muted);
+  font-size: 0.75rem;
+}
+
+/* Sequence tier: three steps. The numerals are lettered; each step draws its own small window. */
+.bay--workflow {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
+.workflow-head h2 > span {
+  display: block;
+}
+
+.workflow-head {
+  display: grid;
+  align-content: end;
+  gap: var(--s-5);
+  padding: var(--s-8) var(--pad) var(--s-6);
+}
+
+.workflow-head p {
+  color: var(--ink-soft);
+  font-size: 1.0625rem;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--came);
+}
+
+.step {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: var(--s-3);
+  padding: var(--s-6) var(--pad-tight) var(--pad-tight);
+}
+
+.step-n {
+  font-family: var(--font-letter);
+  font-size: 3.5rem;
+  font-weight: 560;
+  font-stretch: 150%;
+  line-height: 0.71;
+  color: var(--link);
+}
+
+.step h3 {
+  margin-top: var(--s-4);
+}
+
+.step p {
+  color: var(--ink-soft);
+}
+
+/* The small windows are drawn in the page's own glass: a lead frame and a few lights. */
+.mini {
+  display: grid;
+  gap: 3px;
+  width: min(100%, 15rem);
+  aspect-ratio: 16 / 10;
+  margin-top: var(--s-5);
+  padding: 3px;
+  background: var(--lead);
+}
+
+.mini > i {
+  background: color-mix(in oklab, var(--glass) 86%, var(--ink));
+}
+
+.mini > .is-amber {
+  background: var(--amber);
+}
+
+.mini > .is-cobalt {
+  background: var(--cobalt);
+}
+
+.mini--2,
+.mini--3 {
+  grid-template: 1.4fr 1fr / 1.15fr 1fr;
+}
+
+.mini--2 > i:first-child,
+.mini--3 > i:first-child {
+  grid-row: 1 / -1;
+}
+
+.mini--3 {
+  grid-template: 1.2fr 0.9fr 0.5fr / 1.15fr 1fr;
+}
+
+.mini--3 > i:first-child {
+  grid-row: 1 / 3;
+}
+
+.mini--3 > i:last-child {
+  grid-column: 1 / -1;
+}
+
+/* Closing tier: the lettering returns, one sentence to a row; the action sits in the last row. */
+.lettering--close .lrow {
+  gap: var(--came);
+}
+
+.lettering--close .action--download {
+  flex: 0 0 30.11%;
+  margin-left: 0;
+}
+
+.c-every {
+  --f: 6.2425;
+  --wdth: 182;
+}
+
+.c-project {
+  --f: 9.2315;
+  --wdth: 182;
+}
+
+.c-every-2 {
+  --f: 5.9754;
+  --wdth: 171.5;
+}
+
+.c-terminal {
+  --f: 9.5063;
+  --wdth: 171.5;
+}
+
+.install {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--came);
+}
+
+.install-copy {
+  display: grid;
+  align-content: center;
+  gap: var(--s-3);
+  padding: var(--s-7) var(--pad);
+}
+
+.install-copy h3 {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+}
+
+.install-copy p {
+  color: var(--ink-soft);
+}
+
+.command {
+  display: grid;
+  align-content: center;
+  gap: var(--s-3);
+  min-width: 0;
+  padding: var(--s-6) var(--pad);
+}
+
+.command-caption {
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+}
+
+.command-line {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  border: 1px solid var(--rule);
+}
+
+.command-line code {
+  flex: 1;
+  min-width: 0;
+  padding: var(--s-4);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.command-prompt {
+  margin-right: 0.75em;
+  color: var(--amber);
+  user-select: none;
+}
+
+.copy-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  width: 8.25rem;
+  border-left: 1px solid var(--rule);
+  transition: background-color var(--t-fast) ease-out;
+}
+
+.copy-button:hover {
+  background-color: var(--glass-lit);
+}
+
+.copy-button:focus-visible {
+  outline-offset: -4px;
+}
+
+.copy-button svg {
+  width: 0.9375rem;
+  height: 0.9375rem;
+}
+
+.copy-button[data-status='copied'] {
+  color: var(--amber);
+}
+
+.install-links {
+  display: flex;
+  gap: var(--came);
+}
+
+.install-links > * {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  max-width: none;
+  min-height: 3.5rem;
+  padding: var(--s-3) var(--pad-tight);
+}
+
+.install-links > p {
+  flex-grow: 1.4;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 74.99rem) {
+  .bay--statement {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bay--statement > .light--quiet {
+    min-height: 1.75rem;
+  }
+
+  .statement {
+    min-height: 0;
+    padding-top: var(--s-8);
+  }
+
+  .bay--features {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .features-head,
+  .feature--panes,
+  .feature--flows {
+    grid-column: 1 / -1;
+  }
+
+  .feature--projects {
+    grid-column: 1 / span 3;
+  }
+
+  .feature--notes {
+    grid-column: 4 / -1;
+  }
+
+  .feature--flows {
+    order: 5;
+  }
+
+  .bay--workflow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .c-every {
+    --f: 3.5717;
+    --wdth: 85;
+  }
+
+  .c-project {
+    --f: 5.2375;
+    --wdth: 85;
+  }
+
+  .c-every-2 {
+    --f: 3.337;
+    --wdth: 79;
+  }
+
+  .c-terminal {
+    --f: 5.4612;
+    --wdth: 79;
+  }
+
+  .lettering--close .action--download {
+    flex: 0 0 100%;
+    min-height: 4.75rem;
+  }
+
+  .lettering--close .lrow {
+    display: contents;
+  }
+
+  .lettering--close {
+    column-gap: var(--came);
+  }
+
+  .lettering--close .pair {
+    gap: var(--came);
+  }
+
+  .install {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .install-links {
+    flex-wrap: wrap;
+  }
+
+  .install-links > p {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 46rem) {
+  .feature--panes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .feature--projects,
+  .feature--notes {
+    grid-column: 1 / -1;
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .step {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    column-gap: var(--s-5);
+  }
+
+  .step-n {
+    grid-row: 1 / 3;
+    align-self: start;
+  }
+
+  .step h3 {
+    margin-top: 0;
+  }
+
+  .mini {
+    grid-column: 2;
+    width: min(100%, 12rem);
+    margin-top: var(--s-3);
+  }
+
+  .view-flows > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-2);
+  }
+
+  .install-links {
+    flex-wrap: wrap;
+  }
+
+  .install-links > * {
+    flex-basis: 100%;
+  }
+
+  .command-line {
+    flex-direction: column;
+  }
+
+  .copy-button {
+    width: auto;
+    min-height: 3rem;
+    border-top: 1px solid var(--rule);
+    border-left: 0;
+  }
+}
+
+@media (max-width: 38.74rem) {
+  .lettering--close {
+    --k: 14.6;
+  }
+
+  .c-every {
+    --f: 2.3991;
+    --wdth: 55;
+  }
+
+  .c-project {
+    --f: 3.6516;
+    --wdth: 55;
+  }
+
+  .c-every-2 {
+    --f: 2.2034;
+    --wdth: 50;
+  }
+
+  .c-terminal {
+    --f: 3.788;
+    --wdth: 50;
+  }
+
+  .lettering--close .w-one {
+    --f: 1.9193;
+    --wdth: 69;
+  }
+
+  .lettering--close .w-window {
+    --f: 4.1864;
+    --wdth: 69;
+  }
+
+  .schedule > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-1);
+  }
+}

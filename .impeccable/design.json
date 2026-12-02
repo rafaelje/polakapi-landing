@@ -1,0 +1,569 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T01:58:57Z",
+  "title": "Design System: polakapi",
+  "extensions": {
+    "colorMeta": {
+      "milk": {
+        "role": "neutral",
+        "displayName": "Milk",
+        "tonalRamp": [
+          "oklch(0.1500 0.00099 200.00)",
+          "oklch(0.2643 0.00231 200.00)",
+          "oklch(0.3786 0.00395 200.00)",
+          "oklch(0.4929 0.00587 200.00)",
+          "oklch(0.6071 0.00418 200.00)",
+          "oklch(0.7214 0.00250 200.00)",
+          "oklch(0.8357 0.00113 200.00)",
+          "oklch(0.9500 0.00019 200.00)"
+        ]
+      },
+      "dusk": {
+        "role": "neutral",
+        "displayName": "Dusk",
+        "tonalRamp": [
+          "oklch(0.1500 0.00904 265.00)",
+          "oklch(0.2643 0.02114 265.00)",
+          "oklch(0.3786 0.03624 265.00)",
+          "oklch(0.4929 0.05383 265.00)",
+          "oklch(0.6071 0.03831 265.00)",
+          "oklch(0.7214 0.02288 265.00)",
+          "oklch(0.8357 0.01036 265.00)",
+          "oklch(0.9500 0.00174 265.00)"
+        ]
+      },
+      "lead-day": {
+        "role": "neutral",
+        "displayName": "Lead Day",
+        "tonalRamp": [
+          "oklch(0.1500 0.00230 115.00)",
+          "oklch(0.2643 0.00538 115.00)",
+          "oklch(0.3786 0.00922 115.00)",
+          "oklch(0.4929 0.01370 115.00)",
+          "oklch(0.6071 0.00975 115.00)",
+          "oklch(0.7214 0.00582 115.00)",
+          "oklch(0.8357 0.00264 115.00)",
+          "oklch(0.9500 0.00044 115.00)"
+        ]
+      },
+      "lead-night": {
+        "role": "neutral",
+        "displayName": "Lead Night",
+        "tonalRamp": [
+          "oklch(0.1500 0.00329 265.00)",
+          "oklch(0.2643 0.00769 265.00)",
+          "oklch(0.3786 0.01318 265.00)",
+          "oklch(0.4929 0.01958 265.00)",
+          "oklch(0.6071 0.01393 265.00)",
+          "oklch(0.7214 0.00832 265.00)",
+          "oklch(0.8357 0.00377 265.00)",
+          "oklch(0.9500 0.00063 265.00)"
+        ]
+      },
+      "amber": {
+        "role": "primary",
+        "displayName": "Amber (daylight ramp)",
+        "tonalRamp": [
+          "oklch(0.1500 0.02547 68.00)",
+          "oklch(0.2643 0.05957 68.00)",
+          "oklch(0.3786 0.10213 68.00)",
+          "oklch(0.4929 0.15171 68.00)",
+          "oklch(0.6071 0.10797 68.00)",
+          "oklch(0.7214 0.06447 68.00)",
+          "oklch(0.8357 0.02920 68.00)",
+          "oklch(0.9500 0.00490 68.00)"
+        ]
+      },
+      "cobalt": {
+        "role": "secondary",
+        "displayName": "Cobalt (daylight ramp)",
+        "tonalRamp": [
+          "oklch(0.1500 0.03040 265.00)",
+          "oklch(0.2643 0.07110 265.00)",
+          "oklch(0.3786 0.12190 265.00)",
+          "oklch(0.4929 0.18107 265.00)",
+          "oklch(0.6071 0.12887 265.00)",
+          "oklch(0.7214 0.07695 265.00)",
+          "oklch(0.8357 0.03485 265.00)",
+          "oklch(0.9500 0.00585 265.00)"
+        ]
+      },
+      "app-bg": {
+        "role": "neutral",
+        "displayName": "App Bg",
+        "tonalRamp": [
+          "oklch(0.1500 0.00103 285.67)",
+          "oklch(0.2643 0.00241 285.67)",
+          "oklch(0.3786 0.00414 285.67)",
+          "oklch(0.4929 0.00615 285.67)",
+          "oklch(0.6071 0.00438 285.67)",
+          "oklch(0.7214 0.00261 285.67)",
+          "oklch(0.8357 0.00118 285.67)",
+          "oklch(0.9500 0.00020 285.67)"
+        ]
+      },
+      "app-panel": {
+        "role": "neutral",
+        "displayName": "App Panel",
+        "tonalRamp": [
+          "oklch(0.1500 0.00133 274.50)",
+          "oklch(0.2643 0.00312 274.50)",
+          "oklch(0.3786 0.00535 274.50)",
+          "oklch(0.4929 0.00795 274.50)",
+          "oklch(0.6071 0.00566 274.50)",
+          "oklch(0.7214 0.00338 274.50)",
+          "oklch(0.8357 0.00153 274.50)",
+          "oklch(0.9500 0.00026 274.50)"
+        ]
+      },
+      "app-border": {
+        "role": "neutral",
+        "displayName": "App Border",
+        "tonalRamp": [
+          "oklch(0.1500 0.00219 272.86)",
+          "oklch(0.2643 0.00511 272.86)",
+          "oklch(0.3786 0.00877 272.86)",
+          "oklch(0.4929 0.01303 272.86)",
+          "oklch(0.6071 0.00927 272.86)",
+          "oklch(0.7214 0.00554 272.86)",
+          "oklch(0.8357 0.00251 272.86)",
+          "oklch(0.9500 0.00042 272.86)"
+        ]
+      },
+      "app-accent": {
+        "role": "neutral",
+        "displayName": "App Accent",
+        "tonalRamp": [
+          "oklch(0.1500 0.02825 54.95)",
+          "oklch(0.2643 0.06607 54.95)",
+          "oklch(0.3786 0.11328 54.95)",
+          "oklch(0.4929 0.16827 54.95)",
+          "oklch(0.6071 0.11976 54.95)",
+          "oklch(0.7214 0.07151 54.95)",
+          "oklch(0.8357 0.03238 54.95)",
+          "oklch(0.9500 0.00544 54.95)"
+        ]
+      },
+      "app-text": {
+        "role": "neutral",
+        "displayName": "App Text",
+        "tonalRamp": [
+          "oklch(0.1500 0.00000 89.88)",
+          "oklch(0.2643 0.00000 89.88)",
+          "oklch(0.3786 0.00000 89.88)",
+          "oklch(0.4929 0.00000 89.88)",
+          "oklch(0.6071 0.00000 89.88)",
+          "oklch(0.7214 0.00000 89.88)",
+          "oklch(0.8357 0.00000 89.88)",
+          "oklch(0.9500 0.00000 89.88)"
+        ]
+      },
+      "app-muted": {
+        "role": "neutral",
+        "displayName": "App Muted",
+        "tonalRamp": [
+          "oklch(0.1500 0.00270 277.70)",
+          "oklch(0.2643 0.00632 277.70)",
+          "oklch(0.3786 0.01084 277.70)",
+          "oklch(0.4929 0.01610 277.70)",
+          "oklch(0.6071 0.01146 277.70)",
+          "oklch(0.7214 0.00684 277.70)",
+          "oklch(0.8357 0.00310 277.70)",
+          "oklch(0.9500 0.00052 277.70)"
+        ]
+      },
+      "cli-shell": {
+        "role": "neutral",
+        "displayName": "Cli Shell",
+        "tonalRamp": [
+          "oklch(0.1500 0.00000 89.88)",
+          "oklch(0.2643 0.00000 89.88)",
+          "oklch(0.3786 0.00000 89.88)",
+          "oklch(0.4929 0.00000 89.88)",
+          "oklch(0.6071 0.00000 89.88)",
+          "oklch(0.7214 0.00000 89.88)",
+          "oklch(0.8357 0.00000 89.88)",
+          "oklch(0.9500 0.00000 89.88)"
+        ]
+      },
+      "cli-claude": {
+        "role": "neutral",
+        "displayName": "Cli Claude",
+        "tonalRamp": [
+          "oklch(0.1500 0.02150 38.76)",
+          "oklch(0.2643 0.05028 38.76)",
+          "oklch(0.3786 0.08621 38.76)",
+          "oklch(0.4929 0.12806 38.76)",
+          "oklch(0.6071 0.09114 38.76)",
+          "oklch(0.7214 0.05442 38.76)",
+          "oklch(0.8357 0.02465 38.76)",
+          "oklch(0.9500 0.00414 38.76)"
+        ]
+      },
+      "cli-codex": {
+        "role": "neutral",
+        "displayName": "Cli Codex",
+        "tonalRamp": [
+          "oklch(0.1500 0.02041 169.51)",
+          "oklch(0.2643 0.04773 169.51)",
+          "oklch(0.3786 0.08183 169.51)",
+          "oklch(0.4929 0.12156 169.51)",
+          "oklch(0.6071 0.08651 169.51)",
+          "oklch(0.7214 0.05166 169.51)",
+          "oklch(0.8357 0.02339 169.51)",
+          "oklch(0.9500 0.00393 169.51)"
+        ]
+      },
+      "cli-opencode": {
+        "role": "neutral",
+        "displayName": "Cli Opencode",
+        "tonalRamp": [
+          "oklch(0.1500 0.01826 244.56)",
+          "oklch(0.2643 0.04271 244.56)",
+          "oklch(0.3786 0.07322 244.56)",
+          "oklch(0.4929 0.10877 244.56)",
+          "oklch(0.6071 0.07741 244.56)",
+          "oklch(0.7214 0.04622 244.56)",
+          "oklch(0.8357 0.02093 244.56)",
+          "oklch(0.9500 0.00351 244.56)"
+        ]
+      },
+      "app-project-orange": {
+        "role": "neutral",
+        "displayName": "App Project Orange",
+        "tonalRamp": [
+          "oklch(0.1500 0.02613 55.93)",
+          "oklch(0.2643 0.06112 55.93)",
+          "oklch(0.3786 0.10479 55.93)",
+          "oklch(0.4929 0.15566 55.93)",
+          "oklch(0.6071 0.11078 55.93)",
+          "oklch(0.7214 0.06615 55.93)",
+          "oklch(0.8357 0.02996 55.93)",
+          "oklch(0.9500 0.00503 55.93)"
+        ]
+      },
+      "app-ready": {
+        "role": "neutral",
+        "displayName": "App Ready",
+        "tonalRamp": [
+          "oklch(0.1500 0.02649 152.42)",
+          "oklch(0.2643 0.06195 152.42)",
+          "oklch(0.3786 0.10621 152.42)",
+          "oklch(0.4929 0.15778 152.42)",
+          "oklch(0.6071 0.11229 152.42)",
+          "oklch(0.7214 0.06705 152.42)",
+          "oklch(0.8357 0.03036 152.42)",
+          "oklch(0.9500 0.00510 152.42)"
+        ]
+      },
+      "app-success": {
+        "role": "neutral",
+        "displayName": "App Success",
+        "tonalRamp": [
+          "oklch(0.1500 0.01690 154.37)",
+          "oklch(0.2643 0.03954 154.37)",
+          "oklch(0.3786 0.06779 154.37)",
+          "oklch(0.4929 0.10069 154.37)",
+          "oklch(0.6071 0.07166 154.37)",
+          "oklch(0.7214 0.04279 154.37)",
+          "oklch(0.8357 0.01938 154.37)",
+          "oklch(0.9500 0.00325 154.37)"
+        ]
+      },
+      "app-prompt": {
+        "role": "neutral",
+        "displayName": "App Prompt",
+        "tonalRamp": [
+          "oklch(0.1500 0.00000 89.88)",
+          "oklch(0.2643 0.00000 89.88)",
+          "oklch(0.3786 0.00000 89.88)",
+          "oklch(0.4929 0.00000 89.88)",
+          "oklch(0.6071 0.00000 89.88)",
+          "oklch(0.7214 0.00000 89.88)",
+          "oklch(0.8357 0.00000 89.88)",
+          "oklch(0.9500 0.00000 89.88)"
+        ]
+      },
+      "app-badge-ink": {
+        "role": "neutral",
+        "displayName": "App Badge Ink",
+        "tonalRamp": [
+          "oklch(0.1500 0.00376 72.29)",
+          "oklch(0.2643 0.00878 72.29)",
+          "oklch(0.3786 0.01506 72.29)",
+          "oklch(0.4929 0.02237 72.29)",
+          "oklch(0.6071 0.01592 72.29)",
+          "oklch(0.7214 0.00951 72.29)",
+          "oklch(0.8357 0.00431 72.29)",
+          "oklch(0.9500 0.00072 72.29)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Width-axis fitted capitals in hero and closing lights; CSS composition survives without JavaScript."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Uppercase section headings; statement light uses its larger variant."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Readable capability and step titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading copy with 62ch default measure and tabular numerals."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Functional lettering for rail, controls and plate text; not heading eyebrows."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "Lowercase polakapi identity."
+      },
+      "app": {
+        "displayName": "App",
+        "purpose": "Product illustration system sans; not marketing display."
+      },
+      "terminal": {
+        "displayName": "Terminal",
+        "purpose": "Fixed-dark illustrative transcripts, responsive to app container width."
+      },
+      "command": {
+        "displayName": "Command",
+        "purpose": "Selectable download command; also the mono-family context for flows and keycaps."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "CSS arrow/state easing; the scripted split animation uses exponential easing separately."
+      },
+      {
+        "name": "t-fast",
+        "value": "140ms",
+        "purpose": "Background-colour and separator-opacity feedback."
+      },
+      {
+        "name": "t-state",
+        "value": "220ms",
+        "purpose": "Arrow travel transition."
+      },
+      {
+        "name": "split-ease-out",
+        "value": "t >= 1 ? 1 : 1 - 2 ** (-10 * t)",
+        "purpose": "glazing.ts easing for opening and reset; reduced motion completes immediately."
+      },
+      {
+        "name": "split-reset",
+        "value": "320ms",
+        "purpose": "Enter or double-click restores stylesheet proportions."
+      },
+      {
+        "name": "opening-out",
+        "value": "460ms",
+        "purpose": "Opening headline split moves by 6% of pair width within measured limits."
+      },
+      {
+        "name": "opening-return",
+        "value": "760ms",
+        "purpose": "Headline split returns to rest after opening."
+      },
+      {
+        "name": "opening-delay",
+        "value": "160ms + order * 90ms",
+        "purpose": "Stagger only non-overlapping visible word pairs, after fonts fit; no opening for reduced motion."
+      },
+      {
+        "name": "activity-spin",
+        "value": "720ms linear infinite",
+        "purpose": "Product working-ring rotation only while sessions play and reduced motion is not requested."
+      },
+      {
+        "name": "sessions-frame-cap",
+        "value": "120ms",
+        "purpose": "Cap elapsed time per frame; pause offscreen/hidden and start paused for reduced motion. Per-pane seeded delays are implementation data, not a brand rhythm."
+      },
+      {
+        "name": "copy-status-reset",
+        "value": "2600ms",
+        "purpose": "Transient copied/failed result before returning to copy."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "page-medium — viewport max-width",
+        "value": "74.99rem"
+      },
+      {
+        "name": "rail-labels — viewport max-width",
+        "value": "68rem"
+      },
+      {
+        "name": "rail-popover — viewport max-width",
+        "value": "58rem"
+      },
+      {
+        "name": "sections-stack — viewport max-width",
+        "value": "46rem"
+      },
+      {
+        "name": "lettering-narrow — viewport max-width",
+        "value": "38.74rem"
+      },
+      {
+        "name": "rail-narrow — viewport max-width",
+        "value": "36rem"
+      },
+      {
+        "name": "rail-mark-off — viewport max-width",
+        "value": "21.5rem"
+      },
+      {
+        "name": "app-flow-rail-off — container app max-width",
+        "value": "66rem"
+      },
+      {
+        "name": "app-compact — container app max-width",
+        "value": "52rem"
+      },
+      {
+        "name": "app-stacked — container app max-width (inclusive)",
+        "value": "38rem"
+      },
+      {
+        "name": "app-size-contained — container app width > (strict inverse of stack)",
+        "value": "38rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Amber download light",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Full-light release link; visual specimen, not an installer availability claim.",
+      "html": "<a class=\"ds-primary\" href=\"https://github.com/rafaelje/polakapi/releases/latest\" target=\"_blank\" rel=\"noreferrer\"><span class=\"ds-action-label\">Download latest <svg class=\"ds-arrow\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4.5 11.5 11.5 4.5M5.75 4.5h5.75v5.75\"/></svg></span><span class=\"ds-action-note\">GitHub releases</span></a>",
+      "css": ".ds-primary{--glass:var(--amber, light-dark(oklch(0.8 0.155 68), oklch(0.82 0.15 70)));--ink:var(--lead-day, oklch(0.255 0.014 115));--ring:var(--lead-day, oklch(0.255 0.014 115));--sheen:light-dark(oklch(1 0 0 / 0.2),oklch(1 0 0 / 0.16));--shade:oklch(0.55 0.16 45 / 0.16);display:grid;align-content:center;justify-items:start;gap:0.2em;padding:0.75rem 1.5rem;border-radius:0;background:linear-gradient(152deg,var(--sheen,light-dark(oklch(1 0 0 / 0.55),oklch(0.75 0.1 265 / 0.07))),transparent 36%,transparent 66%,var(--shade,light-dark(oklch(0.255 0.014 115 / 0.05),oklch(0.105 0.02 265 / 0.28)))) var(--glass);color:var(--ink);font-family:var(--font-text, 'Archivo Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif);text-decoration:none;transition:background-color var(--t-fast,140ms) ease-out;} .ds-action-label{display:inline-flex;align-items:center;gap:0.6em;font-family:var(--font-letter, 'Science Gothic Variable', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif);font-size:clamp(0.875rem,1.05cqw,1.0625rem);font-weight:640;font-stretch:88%;line-height:1.15;letter-spacing:0.02em;text-transform:uppercase;} .ds-action-note{color:color-mix(in oklab,var(--ink) 76%,var(--glass));font-size:0.8125rem;line-height:1.3;} .ds-arrow{width:0.95em;height:0.95em;transition:transform var(--t-state,220ms) var(--ease-out,cubic-bezier(0.16,1,0.3,1));} .ds-primary:hover{background-color:color-mix(in oklab,var(--glass) 84%,white);} .ds-primary:active{background-color:color-mix(in oklab,var(--glass) 90%,var(--lead-day, oklch(0.255 0.014 115)));} .ds-primary:focus-visible{outline:2px solid var(--ring);outline-offset:-6px;} .ds-primary:hover>.ds-arrow,.ds-primary:focus-visible>.ds-arrow{transform:translate(0.12em,-0.12em);}"
+    },
+    {
+      "name": "Clear source light",
+      "kind": "button",
+      "refersTo": "button-source",
+      "description": "Quiet source action in the utility strip.",
+      "html": "<a class=\"ds-source\" href=\"https://github.com/rafaelje/polakapi\" target=\"_blank\" rel=\"noreferrer\">View source <svg class=\"ds-arrow\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4.5 11.5 11.5 4.5M5.75 4.5h5.75v5.75\"/></svg></a>",
+      "css": ".ds-source{--glass:var(--clear, light-dark(oklch(0.968 0.006 200), oklch(0.27 0.055 265)));display:flex;align-items:center;justify-content:space-between;gap:0.5rem;min-height:2.75rem;padding:0.5rem var(--pad-tight,clamp(0.875rem,1.3vw,1.25rem));background:linear-gradient(152deg,var(--sheen,light-dark(oklch(1 0 0 / 0.55),oklch(0.75 0.1 265 / 0.07))),transparent 36%,transparent 66%,var(--shade,light-dark(oklch(0.255 0.014 115 / 0.05),oklch(0.105 0.02 265 / 0.28)))) var(--glass);color:var(--ink, light-dark(oklch(0.255 0.014 115), oklch(0.968 0.006 200)));text-decoration:none;font-family:var(--font-letter, 'Science Gothic Variable', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif);font-size:0.75rem;font-weight:640;font-stretch:108%;line-height:1.2;letter-spacing:0.045em;text-transform:uppercase;transition:background-color var(--t-fast,140ms) ease-out;} .ds-source:hover{background-color:color-mix(in oklab,var(--glass) 88%,var(--amber, light-dark(oklch(0.8 0.155 68), oklch(0.82 0.15 70))));} .ds-source:active{background-color:color-mix(in oklab,var(--glass) 90%,var(--lead-day, oklch(0.255 0.014 115)));} .ds-source:focus-visible{outline:2px solid var(--ring, light-dark(oklch(0.4 0.185 265), oklch(0.82 0.15 70)));outline-offset:-6px;} .ds-arrow{width:0.95em;height:0.95em;transition:transform var(--t-state,220ms) var(--ease-out,cubic-bezier(0.16,1,0.3,1));} .ds-source:hover>.ds-arrow,.ds-source:focus-visible>.ds-arrow{transform:translate(0.12em,-0.12em);}"
+    },
+    {
+      "name": "Command with copy control",
+      "kind": "button",
+      "refersTo": "button-copy",
+      "description": "Selectable code and fixed status width; CSS includes copied state, but clipboard/timer behaviour needs the production React island.",
+      "html": "<div class=\"ds-command\"><code>gh release download --repo rafaelje/polakapi --pattern \"*\"</code><button class=\"ds-copy\" type=\"button\" aria-label=\"Copy command\" data-status=\"idle\"><svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5.5 5.5v-2a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2m-8-4h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1Z\"/></svg><span aria-live=\"polite\">copy</span></button></div>",
+      "css": ".ds-command{--glass:var(--lead,light-dark(oklch(0.255 0.014 115),oklch(0.105 0.02 265)));--ink:var(--milk, oklch(0.968 0.006 200));display:flex;align-items:stretch;border:1px solid color-mix(in oklab,var(--ink) 18%,var(--glass));background:var(--glass);color:var(--ink);} .ds-command code{flex:1;min-width:0;padding:1rem;font-family:var(--font-mono, 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace);font-size:0.875rem;line-height:1.5;overflow-wrap:anywhere;} .ds-copy{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:0.5rem;width:8.25rem;margin:0;border:0;border-left:1px solid color-mix(in oklab,var(--ink) 18%,var(--glass));border-radius:0;background:none;color:inherit;font-family:var(--font-letter, 'Science Gothic Variable', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif);font-size:0.75rem;font-weight:640;font-stretch:108%;line-height:1.2;letter-spacing:0.045em;text-transform:uppercase;cursor:pointer;transition:background-color var(--t-fast,140ms) ease-out;} .ds-copy svg{width:0.9375rem;height:0.9375rem;} .ds-copy:hover{background-color:color-mix(in oklab,var(--glass) 86%,var(--milk, oklch(0.968 0.006 200)));} .ds-copy:focus-visible{outline:2px solid var(--amber, light-dark(oklch(0.8 0.155 68), oklch(0.82 0.15 70)));outline-offset:-4px;} .ds-copy[data-status=\"copied\"]{color:var(--amber, light-dark(oklch(0.8 0.155 68), oklch(0.82 0.15 70)));} @media(max-width:46rem){.ds-command{flex-direction:column;} .ds-copy{width:auto;min-height:3rem;border-left:0;border-top:1px solid color-mix(in oklab,var(--ink) 18%,var(--glass));}}"
+    },
+    {
+      "name": "Daylight theme control",
+      "kind": "button",
+      "refersTo": "button-theme",
+      "description": "Rail theme button; static daylight-state specimen, with the real explicit next-action accessible name.",
+      "html": "<div class=\"ds-theme-cell\"><button class=\"ds-theme\" type=\"button\" aria-label=\"daylight: use dark theme\"><svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 1.5v1.4M8 13.1v1.4M1.5 8h1.4M13.1 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1M10.6 8a2.6 2.6 0 1 1-5.2 0 2.6 2.6 0 0 1 5.2 0Z\"/></svg><span>daylight</span></button></div>",
+      "css": ".ds-theme-cell{--glass:var(--clear, light-dark(oklch(0.968 0.006 200), oklch(0.27 0.055 265)));width:8.75rem;height:3.25rem;background:var(--glass);color:var(--ink, light-dark(oklch(0.255 0.014 115), oklch(0.968 0.006 200)));} .ds-theme{display:flex;align-items:center;justify-content:center;gap:0.5rem;width:100%;height:100%;padding:0 0.75rem;border:0;border-radius:0;background:none;color:inherit;font-family:var(--font-letter, 'Science Gothic Variable', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif);font-size:0.75rem;font-weight:640;font-stretch:108%;line-height:1.2;letter-spacing:0.045em;text-transform:uppercase;cursor:pointer;transition:background-color var(--t-fast,140ms) ease-out;} .ds-theme svg{width:1.0625rem;height:1.0625rem;} .ds-theme:hover{background-color:color-mix(in oklab,var(--glass) 88%,var(--amber, light-dark(oklch(0.8 0.155 68), oklch(0.82 0.15 70))));} .ds-theme:focus-visible{outline:2px solid var(--ring, light-dark(oklch(0.4 0.185 265), oklch(0.82 0.15 70)));outline-offset:-5px;} @media(max-width:68rem){.ds-theme-cell{width:3.25rem;} .ds-theme{padding:0;} .ds-theme>span{display:none;}} @media(max-width:36rem){.ds-theme-cell{width:2.75rem;}}"
+    },
+    {
+      "name": "Session playback control",
+      "kind": "button",
+      "refersTo": "button-sessions",
+      "description": "Global pause/play styling; runtime player and visibility logic remain in sessions.ts, not in the snippet.",
+      "html": "<div class=\"ds-playback-cell\"><button class=\"ds-playback\" type=\"button\" data-state=\"playing\"><svg class=\"ds-pause\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M5.5 3.5v9m5-9v9\"/></svg><svg class=\"ds-play\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M5 3.5v9l7.5-4.5Z\"/></svg><span>Pause sessions</span></button></div>",
+      "css": ".ds-playback-cell{--glass:var(--clear, light-dark(oklch(0.968 0.006 200), oklch(0.27 0.055 265)));width:11.5rem;background:linear-gradient(152deg,var(--sheen,light-dark(oklch(1 0 0 / 0.55),oklch(0.75 0.1 265 / 0.07))),transparent 36%,transparent 66%,var(--shade,light-dark(oklch(0.255 0.014 115 / 0.05),oklch(0.105 0.02 265 / 0.28)))) var(--glass);color:var(--ink, light-dark(oklch(0.255 0.014 115), oklch(0.968 0.006 200)));} .ds-playback{display:flex;align-items:center;justify-content:center;gap:0.5rem;width:100%;min-height:2.75rem;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font-family:var(--font-letter, 'Science Gothic Variable', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif);font-size:0.75rem;font-weight:640;font-stretch:108%;line-height:1.2;letter-spacing:0.045em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background-color var(--t-fast,140ms) ease-out;} .ds-playback svg{width:0.875rem;height:0.875rem;} .ds-playback:hover{background-color:color-mix(in oklab,var(--glass) 88%,var(--amber, light-dark(oklch(0.8 0.155 68), oklch(0.82 0.15 70))));} .ds-playback:focus-visible{outline:2px solid var(--ring, light-dark(oklch(0.4 0.185 265), oklch(0.82 0.15 70)));outline-offset:-5px;} .ds-playback[data-state=\"playing\"]>.ds-play,.ds-playback[data-state=\"paused\"]>.ds-pause{display:none;} @media(max-width:38.74rem){.ds-playback{min-height:3rem;}}"
+    },
+    {
+      "name": "Section navigation lights",
+      "kind": "nav",
+      "refersTo": "navigation-rail",
+      "description": "Wide rail section-link extract; compact native-popover and unsupported-browser layouts are specified in DESIGN.md.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Sections\"><a href=\"#workspace\">Workspace</a><a href=\"#features\">Features</a><a href=\"#workflow\">Workflow</a></nav>",
+      "css": ".ds-nav{display:flex;gap:var(--came,6px);padding:var(--came,6px);background:var(--lead,light-dark(oklch(0.255 0.014 115),oklch(0.105 0.02 265)));font-family:var(--font-letter, 'Science Gothic Variable', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif);font-size:0.75rem;font-weight:640;font-stretch:108%;line-height:1.2;letter-spacing:0.045em;text-transform:uppercase;} .ds-nav>a{--glass:var(--clear, light-dark(oklch(0.968 0.006 200), oklch(0.27 0.055 265)));display:flex;align-items:center;gap:0.5rem;height:3.25rem;padding:0 1rem;background:var(--glass);color:var(--ink, light-dark(oklch(0.255 0.014 115), oklch(0.968 0.006 200)));text-decoration:none;white-space:nowrap;transition:background-color var(--t-fast,140ms) ease-out;} .ds-nav>a:hover{background-color:color-mix(in oklab,var(--glass) 88%,var(--amber, light-dark(oklch(0.8 0.155 68), oklch(0.82 0.15 70))));} .ds-nav>a:focus-visible{outline:2px solid var(--ring, light-dark(oklch(0.4 0.185 265), oklch(0.82 0.15 70)));outline-offset:-5px;}"
+    },
+    {
+      "name": "Cobalt statement light",
+      "kind": "card",
+      "refersTo": "glass-light",
+      "description": "Material-bound explanatory container, not a floating card; no interactive states because source is not interactive.",
+      "html": "<section class=\"ds-statement\"><h2>No agent hides behind a tab.</h2><p>Run Claude Code, Codex, OpenCode or a plain shell side by side.</p></section>",
+      "css": ".ds-statement{--glass:var(--cobalt,light-dark(oklch(0.4 0.185 265), oklch(0.47 0.2 265)));--ink:var(--milk, oklch(0.968 0.006 200));--sheen:light-dark(oklch(1 0 0 / 0.1),oklch(1 0 0 / 0.08));--shade:oklch(0.2 0.1 265 / 0.3);display:grid;align-content:end;gap:1.5rem;min-height:clamp(20rem,36vw,28rem);padding:6rem var(--pad,clamp(1.25rem,2.1vw,2.25rem)) 3rem;border-radius:0;background:linear-gradient(152deg,var(--sheen,light-dark(oklch(1 0 0 / 0.55),oklch(0.75 0.1 265 / 0.07))),transparent 36%,transparent 66%,var(--shade,light-dark(oklch(0.255 0.014 115 / 0.05),oklch(0.105 0.02 265 / 0.28)))) var(--glass);color:var(--ink);font-family:var(--font-text, 'Archivo Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif);line-height:1.55;} .ds-statement h2{margin:0;font-family:var(--font-letter, 'Science Gothic Variable', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif);font-size:clamp(1.75rem,0.9rem + 3.1vw,3.75rem);font-weight:540;font-stretch:138%;line-height:1.05;text-transform:uppercase;text-wrap:balance;} .ds-statement p{margin:0;max-width:50ch;color:color-mix(in oklab,var(--ink) 88%,var(--glass));font-size:clamp(1.0625rem,0.95rem + 0.45vw,1.25rem);} @media(max-width:74.99rem){.ds-statement{min-height:0;padding-top:4rem;}}"
+    },
+    {
+      "name": "Product agent badge",
+      "kind": "chip",
+      "refersTo": "app-badge",
+      "description": "A text-identifying Claude badge inside the fixed-dark illustration; not an interactive filter or marketing chip.",
+      "html": "<span class=\"ds-badge\">Claude</span>",
+      "css": ".ds-badge{display:inline-block;padding:1px 7px;border-radius:8px;background:var(--cli-claude,#d97757);color:var(--app-badge-ink,#1a1208);font-family:var(--font-app, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif);font-size:0.625rem;line-height:1.4;}"
+    },
+    {
+      "name": "Focused terminal pane",
+      "kind": "card",
+      "refersTo": "app-pane",
+      "description": "Product-fidelity terminal with static first-task output; snippet does not animate or advertise live agents.",
+      "html": "<div class=\"ds-pane\" aria-label=\"Illustrative Claude terminal\"><div class=\"ds-pane-head\"><span class=\"ds-pane-badge\">Claude</span><span>claude</span></div><div class=\"ds-term\"><div class=\"ds-prompt\">add fuzzy matching to the project switcher</div><div class=\"ds-step\">Read src/modules/workspaces/command-palette-list.ts</div><div class=\"ds-ok\">Tests pass</div></div></div>",
+      "css": ".ds-pane{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--app-accent,#ff8c2a);border-radius:8px;background:var(--app-panel,#15161a);color:var(--app-text,#d8d8d8);color-scheme:dark;font-family:var(--font-app, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif);font-size:0.75rem;line-height:1.4;} .ds-pane-head{display:flex;flex:none;align-items:center;gap:0.375rem;padding:0.25rem 0.5rem;border-bottom:1px solid var(--app-border,#24262d);color:var(--cli-shell,#8a8a8a);font-size:0.6875rem;white-space:nowrap;} .ds-pane-badge{padding:1px 7px;border-radius:8px;background:var(--cli-claude,#d97757);color:var(--app-badge-ink,#1a1208);font-size:0.625rem;line-height:1.4;} .ds-term{display:flex;flex-direction:column;justify-content:flex-end;min-height:0;padding:0.5rem 0.625rem;overflow:hidden;font-family:var(--font-mono, 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace);font-size:0.78125rem;line-height:1.5;mask-image:linear-gradient(to bottom,transparent,#000 1.1rem);} .ds-term>div{overflow-wrap:anywhere;white-space:pre-wrap;} .ds-prompt{margin-top:0.4em;color:var(--app-prompt,#f2f2f2);} .ds-prompt::before{color:var(--app-accent,#ff8c2a);content:\"> \";} .ds-step,.ds-ok{padding-left:1.2em;text-indent:-1.2em;color:var(--app-muted,#8b8d98);} .ds-ok{color:var(--app-success,#8fdaa8);} .ds-step::before,.ds-ok::before{display:inline-block;width:0.45em;height:0.45em;margin-right:0.75em;border-radius:50%;background:currentColor;content:\"\";vertical-align:0.1em;}"
+    },
+    {
+      "name": "Resize mullion",
+      "kind": "custom",
+      "refersTo": "glass-light",
+      "description": "Focusable visual specimen of an upgraded vertical separator; static percentages only, with no pretend drag implementation.",
+      "html": "<div class=\"ds-pair\"><span class=\"ds-word\">ONE</span><span class=\"ds-mullion\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Resize the lights One and window\" aria-valuemin=\"25\" aria-valuemax=\"75\" aria-valuenow=\"50\" tabindex=\"0\"></span><span class=\"ds-word\">WINDOW.</span></div>",
+      "css": ".ds-pair{display:flex;min-height:6rem;background:var(--lead,light-dark(oklch(0.255 0.014 115),oklch(0.105 0.02 265)));} .ds-word{display:flex;flex:1;align-items:center;justify-content:center;min-width:0;padding:0.5rem;background:var(--clear, light-dark(oklch(0.968 0.006 200), oklch(0.27 0.055 265)));color:var(--ink, light-dark(oklch(0.255 0.014 115), oklch(0.968 0.006 200)));font-family:var(--font-letter, 'Science Gothic Variable', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif);font-size:2rem;font-weight:560;font-stretch:100%;line-height:0.71;overflow:clip;} .ds-mullion{--latch:color-mix(in oklab,var(--milk, oklch(0.968 0.006 200)) 50%,var(--lead,var(--lead-day, oklch(0.255 0.014 115))));position:relative;z-index:1;flex:0 0 var(--came,6px);align-self:stretch;background:linear-gradient(var(--latch),var(--latch)) center/2px 1.25rem no-repeat;cursor:col-resize;touch-action:pan-y;} .ds-mullion::before{position:absolute;inset:0 -0.5rem;content:\"\";} .ds-mullion::after{position:absolute;inset:0;background:var(--amber, light-dark(oklch(0.8 0.155 68), oklch(0.82 0.15 70)));content:\"\";opacity:0;transition:opacity var(--t-fast,140ms) ease-out;} .ds-mullion:hover::after,.ds-mullion:focus-visible::after,.ds-mullion.ds-dragging::after{opacity:1;} .ds-mullion:focus-visible{outline:2px solid var(--ring, light-dark(oklch(0.4 0.185 265), oklch(0.82 0.15 70)));outline-offset:2px;} @media(forced-colors:active){.ds-word{border:1px solid CanvasText;} .ds-mullion{background:ButtonText;} .ds-mullion::after{background:Highlight;}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "One window — architectural glazing",
+    "overview": "The page is a continuous window, not a floating product shot on a developer hero. Square lights meet edge to edge in lead-dark mullions; amber, cobalt and clear glass own whole regions. The same frame becomes daylight or blackout, with one top-left light direction rather than an unrelated dark-theme skin.\n\nWidth-variable grotesque capitals take the proportions of their lights. Reading copy stays quieter; literal terminal content belongs to the app illustration. Dense, ruled capability close-ups and staggered tiers carry the visual language beyond the first viewport without turning every region into a padded card. The lowercase polakapi identity remains intact.",
+    "keyCharacteristics": [
+      "Two glasses and clear: amber carries action or lit glass; cobalt carries explanation; local ink mixes keep text tied to its material.",
+      "One continuous frame: square lights, lead-dark 6px mullions, staggered tiers and no floating marketing cards.",
+      "Fitted capitals: Science Gothic letters the window; Archivo reads; JetBrains Mono carries terminal and command text.",
+      "User-owned movement: resize named separators with pointer or keyboard; frames do not drift while sessions stream.",
+      "Daylight and blackout are one system: the product illustration stays dark, reduced motion starts sessions paused, and static content survives without JavaScript."
+    ],
+    "rules": [
+      {
+        "name": "The Two Glasses Rule",
+        "body": "Use amber, cobalt, clear and lead for the page; derive softer tones from the local glass and ink. The fixed product palette is a deliberate illustration exception, not a third marketing accent.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fit, Not Stretch Rule",
+        "body": "Fit headline words with the Science Gothic width axis, keeping a shared cap height. Do not scale glyphs with a transform or replace the reading face with terminal mono.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Light Rule",
+        "body": "Glass takes its sheen from the same top-left direction. Depth is material and framing, not a stack of drop-shadow cards.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do preserve full names and accessible labels for panes, actions and separators; colour alone never identifies a control.",
+      "Do keep the 6px frame rhythm, square marketing surfaces and local glass/ink pairings across both themes.",
+      "Do retain the app container’s exact 38rem containment/stacking inverse, so terminal output cannot size the tiled window.",
+      "Do keep static transcripts, honest illustration provenance, pause/play and manual-copy recovery when extending interactions.",
+      "Do keep the lowercase wordmark, source/release destinations and download command grounded in the shipped source."
+    ],
+    "donts": [
+      "Don't turn product badges, rounded app panes or product accent colours into a marketing card/chip vocabulary.",
+      "Don't replace the continuous window with a floating screenshot, autonomous frame drift, decorative glyph icons or invented heading kickers.",
+      "Don't describe scripted output as a live connection, recording, benchmark, customer result or evidence of installer availability.",
+      "Don't hide an agent behind a tab at the narrow breakpoint; stack all four visible panes instead.",
+      "Don't treat specimen ramps as additional approved colours, or specimen HTML as an implementation of resizing, clipboard or session playback."
+    ]
+  }
+}

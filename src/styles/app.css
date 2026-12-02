@@ -1,0 +1,619 @@
+/*
+ * The app view: an illustrative rendering of the polakapi window, in the product's own
+ * colours and proportions. It stays dark in both lighting states because the app is dark.
+ */
+
+.app {
+  container: app / inline-size;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  background: var(--app-bg);
+  color: var(--app-text);
+  color-scheme: dark;
+  font-family: var(--font-app);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  --ring: var(--app-accent);
+}
+
+.app-window {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.app-spacer {
+  flex: 1;
+}
+
+.app-toolbar,
+.app-ptoolbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.625rem;
+  border-bottom: 1px solid var(--app-border);
+  background: var(--app-panel);
+  white-space: nowrap;
+}
+
+.app-toolbar {
+  min-height: 2.3125rem;
+}
+
+.app-ptoolbar {
+  min-height: 3.0625rem;
+}
+
+.app-crumb {
+  display: flex;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.app-crumb-ws,
+.app-crumb-sep {
+  color: var(--cli-shell);
+}
+
+.app-crumb-project {
+  color: #fb923c;
+}
+
+.app-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--cli-shell);
+  font-size: 0.6875rem;
+}
+
+.app-switch i {
+  position: relative;
+  width: 1.75rem;
+  height: 1rem;
+  border: 1px solid #3b3d45;
+  border-radius: 999px;
+  background: #23252b;
+}
+
+.app-switch i::after {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: #85878e;
+  content: '';
+}
+
+.app-toggles {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.app-toggles svg {
+  width: 1.75rem;
+  height: 1.5rem;
+  padding: 0.25rem 0.375rem;
+  border: 1px solid var(--app-border);
+  border-radius: 6px;
+  color: var(--app-accent);
+}
+
+.app-toggles svg.is-off {
+  color: var(--cli-shell);
+}
+
+.app-main,
+.app-layout {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.app-col,
+.app-project {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Side rails */
+.app-rail {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--app-panel);
+}
+
+.app-rail--left {
+  width: 13.75rem;
+  border-right: 1px solid var(--app-border);
+}
+
+.app-rail--right {
+  width: 14.5rem;
+  border-left: 1px solid var(--app-border);
+}
+
+.app-rail-title {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.625rem 0.75rem;
+  border-bottom: 1px solid var(--app-border);
+  color: var(--cli-shell);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.app-rail-add {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.app-ws {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 0.625rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.app-ws-chevron {
+  width: 1rem;
+  height: 1rem;
+  color: #fb923c;
+}
+
+.app-ws--closed .app-ws-chevron {
+  color: #60a5fa;
+  transform: rotate(-90deg);
+}
+
+.app-ws-name {
+  flex: 1;
+}
+
+.app-project-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4375rem 0.625rem 0.4375rem 1.75rem;
+  font-size: 0.875rem;
+}
+
+.app-project-row.is-active {
+  background: rgb(255 140 42 / 0.1);
+}
+
+.app-dot {
+  flex: none;
+  width: 0.5625rem;
+  height: 0.5625rem;
+  border: 1px solid #4f505a;
+  border-radius: 50%;
+}
+
+.app-project-row[data-activity='working'] .app-dot {
+  border: 2px solid rgb(86 212 131 / 0.28);
+  border-top-color: #56d483;
+  border-right-color: #56d483;
+}
+
+.app-project-row[data-activity='ready'] .app-dot {
+  border-color: #56d483;
+  background: #56d483;
+}
+
+.app-project-label {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.app-project-name,
+.app-project-path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-project-path {
+  color: var(--app-muted);
+  font-size: 0.75rem;
+}
+
+.app-activity {
+  color: #8fdaa8;
+  font-size: 0.625rem;
+}
+
+.app-count {
+  min-width: 1.125rem;
+  padding: 0 0.375rem;
+  border-radius: 8px;
+  background: var(--app-border);
+  font-size: 0.625rem;
+  text-align: center;
+}
+
+.app-flows {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem;
+}
+
+.app-flow {
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--app-border);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+/* Project toolbar */
+.app-start {
+  display: inline-flex;
+  font-weight: 650;
+}
+
+.app-start > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 7.75rem;
+  min-height: 2rem;
+  border: 1px solid var(--cli-claude);
+  border-radius: 6px 0 0 6px;
+  background: color-mix(in srgb, var(--cli-claude) 18%, var(--app-panel));
+}
+
+.app-start > svg {
+  width: 2rem;
+  height: 2rem;
+  padding: 0.5625rem;
+  border: 1px solid var(--cli-claude);
+  border-left: 0;
+  border-radius: 0 6px 6px 0;
+  background: color-mix(in srgb, var(--cli-claude) 18%, var(--app-panel));
+}
+
+.app-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  color: #a8adb6;
+}
+
+.app-status::before {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  background: var(--cli-codex);
+  content: '';
+}
+
+.app-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  min-height: 2rem;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--app-border);
+  border-radius: 6px;
+}
+
+.app-btn svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+/* Pane grid: nested splits, separated by gutters that drag as they do in the app. */
+.app-grid {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 0.375rem;
+}
+
+.app-split {
+  --f: 1;
+  display: flex;
+  flex: var(--f, 1) 1 0%;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.app-split:first-child {
+  --f: 1.08;
+}
+
+.app-pane {
+  --f: 1;
+  display: flex;
+  flex: var(--f, 1) 1 0%;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  background: var(--app-panel);
+}
+
+.app-pane.is-focused {
+  border-color: var(--app-accent);
+}
+
+.app-pane--claude {
+  --cli: var(--cli-claude);
+  --f: 1.5;
+}
+
+.app-pane--shell {
+  --cli: var(--cli-shell);
+}
+
+.app-pane--codex {
+  --cli: var(--cli-codex);
+}
+
+.app-pane--opencode {
+  --cli: var(--cli-opencode);
+  --f: 1.25;
+}
+
+.app-pane-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.5rem;
+  border-bottom: 1px solid var(--app-border);
+  color: var(--cli-shell);
+  font-size: 0.6875rem;
+  white-space: nowrap;
+}
+
+.app-badge {
+  padding: 1px 7px;
+  border-radius: 8px;
+  background: var(--cli);
+  color: #1a1208;
+  font-size: 0.625rem;
+  line-height: 1.4;
+}
+
+.app-pane-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-pane-header svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.app .mullion[role='separator'] {
+  --latch: transparent;
+}
+
+.app .mullion[role='separator']::after {
+  background: var(--app-accent);
+}
+
+.app .mullion[role='separator']:hover::after,
+.app .mullion[role='separator']:focus-visible::after,
+.app .mullion.is-dragging::after {
+  opacity: 0.55;
+}
+
+/* Terminal text: newest line at the bottom, older lines leave through the top. */
+.app-term {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 0;
+  padding: 0.5rem 0.625rem;
+  overflow: hidden;
+  color: var(--app-text);
+  font-family: var(--font-mono);
+  font-size: 0.78125rem;
+  line-height: 1.5;
+  /* Older lines fade out under the pane header, the way scrollback leaves a terminal. */
+  mask-image: linear-gradient(to bottom, transparent, #000 1.1rem);
+}
+
+.app-lines {
+  flex: none;
+}
+
+/*
+ * Once the session player runs, the transcript is laid out from the top and held to the
+ * bottom edge with a transform, so a new line never moves the lines before it in layout.
+ */
+.app-term.is-scripted {
+  justify-content: flex-start;
+}
+
+.t {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.t--prompt {
+  margin-top: 0.4em;
+  color: #f2f2f2;
+}
+
+.t--prompt::before {
+  color: var(--app-accent);
+  content: '> ';
+}
+
+.t--cmd::before {
+  color: var(--app-muted);
+  content: '$ ';
+}
+
+.t--step,
+.t--ok {
+  padding-left: 1.2em;
+  color: var(--app-muted);
+  text-indent: -1.2em;
+}
+
+.t--step::before,
+.t--ok::before {
+  display: inline-block;
+  width: 0.45em;
+  height: 0.45em;
+  margin-right: 0.75em;
+  border-radius: 50%;
+  background: currentColor;
+  content: '';
+  vertical-align: 0.1em;
+}
+
+.t--ok {
+  color: #8fdaa8;
+}
+
+.t--dim {
+  color: var(--app-muted);
+}
+
+.t-cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.15em;
+  margin-left: 0.1em;
+  background: var(--app-accent);
+  vertical-align: -0.22em;
+}
+
+/* Notes panel */
+.app-notes {
+  flex: none;
+  border-top: 1px solid var(--app-border);
+  background: var(--app-panel);
+}
+
+.app-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.app-tab {
+  padding: 0.375rem 0.75rem;
+  border-bottom: 2px solid transparent;
+  color: var(--app-muted);
+}
+
+.app-tab.is-active {
+  border-bottom-color: var(--app-text);
+  color: var(--app-text);
+}
+
+.app-note {
+  max-width: none;
+  padding: 0.5rem 0.75rem 0.625rem;
+  color: var(--app-text);
+  font-size: 0.8125rem;
+}
+
+/* The one motion in the app chrome: the activity ring turns while the sessions play. */
+@media (prefers-reduced-motion: no-preference) {
+  .app.is-playing .app-project-row[data-activity='working'] .app-dot {
+    animation: app-spin 720ms linear infinite;
+  }
+}
+
+@keyframes app-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/*
+ * Where the panes tile, the window takes its height from the frame and never from its text,
+ * so a streaming transcript cannot move anything around it. Match the app's stacking query;
+ * the inner window can be size-contained without querying the app container itself.
+ */
+@container app (width > 38rem) {
+  .app-window {
+    contain: size;
+  }
+}
+
+/* Narrower windows: the agents flow rail is toggled off, as its toolbar button allows. */
+@container app (max-width: 66rem) {
+  .app-rail--right {
+    display: none;
+  }
+}
+
+@container app (max-width: 52rem) {
+  .app-rail--left {
+    width: 11.25rem;
+  }
+
+  .app-switch,
+  .app-activity {
+    display: none;
+  }
+
+  .app-term {
+    font-size: 0.71875rem;
+  }
+}
+
+/* Small screens: the rail folds away and the panes stack, every one still on screen. */
+@container app (max-width: 38rem) {
+  .app-rail--left,
+  .app-btn--wide {
+    display: none;
+  }
+
+  .app-grid {
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  .app-split {
+    display: contents;
+  }
+
+  .app-pane {
+    flex: none;
+    height: 7.25rem;
+  }
+
+  .app-pane--opencode,
+  .app-pane--claude {
+    height: 8.5rem;
+  }
+
+  .app .mullion {
+    display: none;
+  }
+}

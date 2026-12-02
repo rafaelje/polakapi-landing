@@ -1,0 +1,19 @@
+---
+/**
+ * A mullion that can be moved. It ships as an inert gap; the glazing script upgrades it to a
+ * focusable separator, so it never offers a control that cannot work.
+ */
+interface Props {
+  label: string;
+  orientation?: 'vertical' | 'horizontal';
+  class?: string;
+}
+
+const { label, orientation = 'vertical', class: className } = Astro.props;
+---
+
+<span
+  class:list={['mullion', orientation === 'horizontal' && 'mullion--row', className]}
+  data-mullion
+  data-label={label}
+  data-orientation={orientation}></span>
