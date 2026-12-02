@@ -52,13 +52,14 @@ describe('initGlazing', () => {
   const ROW_WIDTH = 400;
   let controller: GlazingController | undefined;
 
-  function build() {
+  function build(withThird = false) {
     document.body.innerHTML = `
       <div data-glazing>
         <span data-light id="a"></span>
         <span data-mullion data-label="Resize A and B"></span>
         <span data-light id="b"></span>
         <span data-mullion data-label="Orphan"></span>
+        ${withThird ? '<span data-light id="c"></span>' : ''}
       </div>`;
     const a = document.getElementById('a') as HTMLElement;
     const b = document.getElementById('b') as HTMLElement;
@@ -66,11 +67,16 @@ describe('initGlazing', () => {
       [a, 3],
       [b, 1],
     ]);
+    const c = document.getElementById('c') as HTMLElement | null;
+    if (c) base.set(c, 2);
     // jsdom has no layout: stand in for flexbox by sharing the row in proportion to --f.
     const grow = (light: HTMLElement) => Number(light.style.getPropertyValue('--f') || base.get(light));
-    for (const light of [a, b]) {
-      light.getBoundingClientRect = () =>
-        ({ width: (ROW_WIDTH * grow(light)) / (grow(a) + grow(b)), height: 100 }) as DOMRect;
+    const rowWidth = withThird ? 600 : ROW_WIDTH;
+    for (const light of base.keys()) {
+      light.getBoundingClientRect = () => ({
+        width: (rowWidth * grow(light)) / [...base.keys()].reduce((sum, el) => sum + grow(el), 0),
+        height: 100,
+      }) as DOMRect;
     }
     const computed = window.getComputedStyle.bind(window);
     vi.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudo) => {
@@ -82,7 +88,25 @@ describe('initGlazing', () => {
       });
     });
     const [mullion, orphan] = [...document.querySelectorAll<HTMLElement>('[data-mullion]')];
-    return { a, b, mullion, orphan, group: document.querySelector('[data-glazing]') as HTMLElement };
+    return { a, b, c, mullion, orphan, group: document.querySelector('[data-glazing]') as HTMLElement };
+  }
+
+  function frames() {
+    const queue = new Map<number, FrameRequestCallback>();
+    let next = 1;
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => {
+      queue.set(next, callback);
+      return next++;
+    });
+    vi.spyOn(window, 'cancelAnimationFrame').mockImplementation((handle) => queue.delete(handle));
+    return {
+      queue,
+      run(time: number) {
+        const pending = [...queue.values()];
+        queue.clear();
+        for (const callback of pending) callback(time);
+      },
+    };
   }
 
   beforeEach(() => {
@@ -138,6 +162,122 @@ describe('initGlazing', () => {
 
     fireEvent.keyDown(mullion, { key: 'Home' });
     expect(Number(a.style.getPropertyValue('--f'))).toBeCloseTo(0.8, 4);
+  });
+
+  it('reports both separators when a shared light moves', () => {
+    const { mullion: left, orphan: right, group } = build(true);
+    controller = initGlazing(document, { reducedMotion: true });
+    const changes: Event[] = [];
+    group.addEventListener(CHANGE_EVENT, (event) => changes.push(event));
+
+    fireEvent.keyDown(left, { key: 'ArrowRight' });
+
+    // A/B/C are now 316/84/200px, so B/(B+C) is 30%, not the original 33%.
+    expect(left).toHaveAttribute('aria-valuenow', '79');
+    expect(right).toHaveAttribute('aria-valuenow', '30');
+    expect(right).toHaveAttribute('aria-valuemin', '17');
+    expect(right).toHaveAttribute('aria-valuemax', '83');
+    expect(changes).toHaveLength(1);
+  });
+
+  it.each(['Enter', 'double-click'])('reports the adjacent separator after %s releases a shared light', (action) => {
+    const { a, b, mullion: left, orphan: right, group } = build(true);
+    controller = initGlazing(document, { reducedMotion: true });
+    fireEvent.keyDown(left, { key: 'ArrowRight' });
+    const changes: Event[] = [];
+    group.addEventListener(CHANGE_EVENT, (event) => changes.push(event));
+
+    if (action === 'Enter') fireEvent.keyDown(left, { key: 'Enter' });
+    else fireEvent.doubleClick(left);
+
+    expect(a.style.getPropertyValue('--f')).toBe('');
+    expect(b.style.getPropertyValue('--f')).toBe('');
+    expect(left).toHaveAttribute('aria-valuenow', '75');
+    expect(right).toHaveAttribute('aria-valuenow', '33');
+    expect(right).toHaveAttribute('aria-valuemin', '16');
+    expect(right).toHaveAttribute('aria-valuemax', '84');
+    expect(changes).toHaveLength(1);
+  });
+
+  it.each(['pointer', 'arrow', 'Enter', 'double-click'])(
+    'cancels a neighbouring reset before a new %s interaction',
+    (action) => {
+      const { a, b, c, mullion: left, orphan: right, group } = build(true);
+      const loop = frames();
+      controller = initGlazing(document, { reducedMotion: false });
+      fireEvent.keyDown(left, { key: 'ArrowLeft', shiftKey: true });
+      fireEvent.keyDown(left, { key: 'Enter' });
+      loop.run(0);
+      loop.run(80);
+      const heldA = a.style.getPropertyValue('--f');
+
+      if (action === 'pointer') {
+        fireEvent.pointerDown(right, { button: 0, pointerId: 1, clientX: 400 });
+        fireEvent.pointerMove(right, { pointerId: 1, clientX: 424 });
+      } else if (action === 'double-click') fireEvent.doubleClick(right);
+      else fireEvent.keyDown(right, { key: action === 'arrow' ? 'ArrowRight' : 'Enter' });
+
+      const held = [b, c].map((light) => light?.style.getPropertyValue('--f'));
+      const changes: Event[] = [];
+      group.addEventListener(CHANGE_EVENT, (event) => changes.push(event));
+      loop.run(160);
+      loop.run(480);
+      loop.run(2000);
+
+      // The interrupted pair must never resume or release the light now owned by its neighbour.
+      expect(a.style.getPropertyValue('--f')).toBe(heldA);
+      expect(loop.queue.size).toBe(0);
+      if (action === 'pointer' || action === 'arrow') {
+        expect([b, c].map((light) => light?.style.getPropertyValue('--f'))).toEqual(held);
+        expect(changes).toHaveLength(0);
+      } else {
+        expect(b.style.getPropertyValue('--f')).toBe('');
+        expect(c?.style.getPropertyValue('--f')).toBe('');
+        expect(right).toHaveAttribute('aria-valuenow', '33');
+        expect(changes.length).toBeGreaterThan(0);
+      }
+      if (action === 'pointer') {
+        fireEvent.pointerUp(right, { pointerId: 1 });
+        expect(document.documentElement.dataset.dragging).toBeUndefined();
+      }
+    },
+  );
+
+  it('eases an uninterrupted reset and releases both lights on completion', () => {
+    const { a, b, mullion } = build();
+    const loop = frames();
+    controller = initGlazing(document, { reducedMotion: false });
+    fireEvent.keyDown(mullion, { key: 'ArrowLeft', shiftKey: true });
+    fireEvent.doubleClick(mullion);
+    loop.run(0);
+    expect(Number(a.style.getPropertyValue('--f'))).toBeCloseTo(2.52, 4);
+    loop.run(160);
+    expect(Number(a.style.getPropertyValue('--f'))).toBeGreaterThan(2.52);
+    expect(Number(a.style.getPropertyValue('--f'))).toBeLessThan(3);
+    loop.run(320);
+    expect(a.style.getPropertyValue('--f')).toBe('');
+    expect(b.style.getPropertyValue('--f')).toBe('');
+    expect(mullion).toHaveAttribute('aria-valuenow', '75');
+    expect(loop.queue.size).toBe(0);
+  });
+
+  it('cancels the opening settle when dragging an adjacent separator', () => {
+    const { a, b, c, mullion: left, orphan: right, group } = build(true);
+    const loop = frames();
+    Object.defineProperty(left, 'offsetParent', { get: () => group });
+    Object.defineProperty(right, 'offsetParent', { get: () => group });
+    controller = initGlazing(document, { reducedMotion: false });
+    controller.settle(group);
+    expect(loop.queue.size).toBe(1);
+    loop.run(0);
+    loop.run(300);
+    fireEvent.pointerDown(right, { button: 0, pointerId: 1, clientX: 400 });
+    fireEvent.pointerMove(right, { pointerId: 1, clientX: 424 });
+    const held = [a, b, c].map((light) => light?.style.getPropertyValue('--f'));
+    loop.run(1000);
+    loop.run(3000);
+    expect([a, b, c].map((light) => light?.style.getPropertyValue('--f'))).toEqual(held);
+    expect(loop.queue.size).toBe(0);
   });
 
   it('follows a pointer drag and clears the page-wide drag state on release', () => {

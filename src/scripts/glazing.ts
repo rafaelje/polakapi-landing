@@ -130,12 +130,19 @@ export function initGlazing(root: ParentNode = document, options: GlazingOptions
     pair.mullion.setAttribute('aria-valuenow', String(Math.round((100 * a) / total)));
   };
 
+  const sharedPairs = (pair: Pair): Pair[] =>
+    pairs.filter((other) => other.a === pair.a || other.a === pair.b || other.b === pair.a || other.b === pair.b);
+
+  const reportShared = (pair: Pair): void => {
+    for (const other of sharedPairs(pair)) report(other);
+  };
+
   const apply = (pair: Pair, a: number, b: number): void => {
     const total = grow(pair.a) + grow(pair.b);
     const share = a + b > 0 ? a / (a + b) : 0.5;
     pair.a.style.setProperty('--f', (total * share).toFixed(4));
     pair.b.style.setProperty('--f', (total * (1 - share)).toFixed(4));
-    report(pair);
+    reportShared(pair);
     pair.mullion.dispatchEvent(new CustomEvent(CHANGE_EVENT, { bubbles: true, detail: { a: pair.a, b: pair.b } }));
   };
 
@@ -152,11 +159,15 @@ export function initGlazing(root: ParentNode = document, options: GlazingOptions
     }
   };
 
+  const cancelSharedFrames = (pair: Pair): void => {
+    for (const other of sharedPairs(pair)) cancelFrame(other);
+  };
+
   /** Put a pair back under the stylesheet's control and tell listeners. */
   const release = (pair: Pair): void => {
     pair.a.style.removeProperty('--f');
     pair.b.style.removeProperty('--f');
-    report(pair);
+    reportShared(pair);
     pair.mullion.dispatchEvent(new CustomEvent(CHANGE_EVENT, { bubbles: true, detail: { a: pair.a, b: pair.b } }));
   };
 
@@ -210,6 +221,7 @@ export function initGlazing(root: ParentNode = document, options: GlazingOptions
   };
 
   const reset = (pair: Pair): void => {
+    cancelSharedFrames(pair);
     const [a, b] = sizes(pair);
     const [restA] = restingSplit(pair);
     glide(pair, a, restA, a + b, 320, { toRest: true });
@@ -242,7 +254,7 @@ export function initGlazing(root: ParentNode = document, options: GlazingOptions
     const onPointerDown = (event: PointerEvent): void => {
       if (event.button !== 0) return;
       event.preventDefault();
-      cancelFrame(pair);
+      cancelSharedFrames(pair);
       drag = { pointer: event.pointerId, origin: axis === 'x' ? event.clientX : event.clientY, from: sizes(pair) };
       mullion.setPointerCapture?.(event.pointerId);
       mullion.classList.add('is-dragging');
@@ -258,7 +270,7 @@ export function initGlazing(root: ParentNode = document, options: GlazingOptions
       const intent = keyIntent(event.key, axis, event.shiftKey);
       if (intent === null) return;
       event.preventDefault();
-      cancelFrame(pair);
+      cancelSharedFrames(pair);
       if (intent === 'reset') {
         reset(pair);
       } else if (intent === 'min') {

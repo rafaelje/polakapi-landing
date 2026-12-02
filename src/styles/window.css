@@ -376,6 +376,11 @@ a:focus-visible > .arrow {
 /* Without popover support the links simply sit under the rail. */
 @supports not selector(:popover-open) {
   @media (max-width: 58rem) {
+    :root {
+      /* The second row is 3rem; retain one came of clearance below the full rail. */
+      scroll-padding-top: calc(var(--rail-h) + 3rem + 4 * var(--came));
+    }
+
     .rail {
       flex-wrap: wrap;
     }

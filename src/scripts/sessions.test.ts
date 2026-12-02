@@ -1,5 +1,5 @@
 import { fireEvent } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { initSessions, mulberry32, PaneRunner, type SessionsController } from './sessions';
 
 function pane(): HTMLElement {
@@ -120,6 +120,7 @@ describe('initSessions', () => {
   afterEach(() => {
     controller?.destroy();
     controller = null;
+    vi.unstubAllGlobals();
   });
 
   function frames() {
@@ -198,6 +199,42 @@ describe('initSessions', () => {
 
     controller?.play();
     expect(loop.queue.size).toBe(1);
+  });
+
+  it('reanchors a paused transcript when its content height changes without a pane resize', () => {
+    const root = pane();
+    const body = root.querySelector<HTMLElement>('.app-lines') as HTMLElement;
+    const observed = new Set<Element>();
+    let notify = () => {};
+    vi.stubGlobal('ResizeObserver', class {
+      constructor(callback: () => void) { notify = callback; }
+      observe(target: Element) { observed.add(target); }
+      disconnect() { observed.clear(); }
+    });
+    let paneHeight = 200;
+    let contentHeight = 120;
+    Object.defineProperty(root, 'clientHeight', { get: () => paneHeight });
+    Object.defineProperty(body, 'offsetHeight', { get: () => contentHeight });
+    const loop = frames();
+    controller = initSessions(document, { reducedMotion: true, ...loop });
+    expect(body.style.transform).toBe('translateY(80px)');
+
+    // A late font swap wraps more lines, without changing the pane or advancing playback.
+    contentHeight = 260;
+    if (observed.has(body)) notify();
+    expect(root.clientHeight).toBe(200);
+    expect(body.style.transform).toBe('translateY(-60px)');
+    expect(controller?.playing).toBe(false);
+    expect(loop.queue.size).toBe(0);
+    expect(shown(root).map((line) => line.textContent)).toEqual(['first prompt', 'Read a file']);
+
+    // The original pane-resize correction and observer cleanup must still work.
+    paneHeight = 240;
+    if (observed.has(root)) notify();
+    expect(body.style.transform).toBe('translateY(-20px)');
+    controller?.destroy();
+    controller = null;
+    expect(observed.size).toBe(0);
   });
 
   it('caps a long gap between frames so a returning tab does not fast-forward', () => {

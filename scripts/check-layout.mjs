@@ -49,7 +49,7 @@ const timeout = setTimeout(() => {
   browser.kill('SIGKILL');
   process.exit(2);
 }, 90000);
-const result = { browser: null, layouts: [], resize: null, failures: [] };
+const result = { browser: null, layouts: [], resize: null, verticalResizes: [], failures: [] };
 const check = (condition, description) => { if (!condition) result.failures.push(description); };
 const sample = `(() => {
   const app = document.querySelector('.app');
@@ -146,11 +146,20 @@ try {
         const initial = await evaluate(sample);
         await key(before.rows[index].label, 'End');
         const changed = await evaluate(sample);
+        const operated = index * 2;
+        check(changed.panes[operated].height > initial.panes[operated].height + 1,
+          `${theme}: End did not resize vertical pane ${operated}`);
         const other = index === 0 ? [2, 3] : [0, 1];
         for (const pane of other) check(Math.abs(initial.panes[pane].height-changed.panes[pane].height) <= 0.1,
           `${theme}: vertical resize changed sibling column pane ${pane}`);
         check(changed.rows[index].now === changed.rows[index].actual, `${theme}: vertical resize ARIA mismatch`);
         await key(before.rows[index].label, 'Enter');
+        const restored = await evaluate(sample);
+        for (const pane of [operated, operated + 1]) {
+          check(Math.abs(initial.panes[pane].height-restored.panes[pane].height) <= 0.1,
+            `${theme}: Enter did not restore vertical pane ${pane}`);
+        }
+        result.verticalResizes.push({ theme, label: before.rows[index].label, initial, changed, restored });
       }
     }
   }

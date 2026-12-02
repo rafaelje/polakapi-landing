@@ -257,7 +257,9 @@ export function initSessions(root: ParentNode = document, env: Partial<SessionsE
           for (const runner of runners) runner.anchor();
         })
       : null;
-  for (const pane of host.querySelectorAll<HTMLElement>('[data-session]')) resizeObserver?.observe(pane);
+  for (const target of host.querySelectorAll<HTMLElement>('[data-session], [data-session] .app-lines')) {
+    resizeObserver?.observe(target);
+  }
 
   const observer =
     view && 'IntersectionObserver' in view
