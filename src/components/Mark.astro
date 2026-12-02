@@ -1,0 +1,15 @@
+---
+/** The polakapi mark: one frame, three lights. */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg class:list={['mark', className]} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <rect width="24" height="24" fill="var(--lead)"></rect>
+  <rect x="3" y="3" width="7" height="18" fill="var(--amber)"></rect>
+  <rect x="12" y="3" width="9" height="8" fill="var(--milk)"></rect>
+  <rect x="12" y="13" width="9" height="8" fill="var(--cobalt)"></rect>
+</svg>

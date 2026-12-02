@@ -1,22 +1,18 @@
 (() => {
-  const darkColor = '#0d0d10';
-  const lightColor = '#f0ede6';
+  // The rail's glass in each lighting state; mirrored in src/components/ThemeToggle.tsx.
+  const colors = { dark: '#192541', light: '#f0f6f6' };
+  let theme = 'dark';
 
   try {
     const savedTheme = localStorage.getItem('polakapi-theme');
     const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-    const theme = savedTheme === 'dark' || savedTheme === 'light'
-      ? savedTheme
-      : prefersLight
-        ? 'light'
-        : 'dark';
-
-    document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute(
-      'content',
-      theme === 'light' ? lightColor : darkColor,
-    );
+    theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : prefersLight ? 'light' : 'dark';
   } catch {
-    document.documentElement.dataset.theme = 'dark';
+    theme = 'dark';
+  }
+
+  document.documentElement.dataset.theme = theme;
+  for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+    meta.setAttribute('content', colors[theme]);
   }
 })();

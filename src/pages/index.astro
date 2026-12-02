@@ -1,33 +1,35 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import AppWindow from '../components/AppWindow.astro';
 import CopyButton from '../components/CopyButton';
-import ProductMock from '../components/ProductMock.astro';
+import Icon from '../components/Icon.astro';
+import Mullion from '../components/Mullion.astro';
+import Word from '../components/Word.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 
+const repoUrl = 'https://github.com/rafaelje/polakapi';
+const releaseUrl = 'https://github.com/rafaelje/polakapi/releases/latest';
 const installCommand = 'gh release download --repo rafaelje/polakapi --pattern "*"';
-const features = [
+
+const facts = [
+  { term: 'Native', detail: 'Tauri desktop shell' },
+  { term: 'Local', detail: 'Your tools, your machine' },
+  { term: 'Persistent', detail: 'Layouts and notes saved' },
+  { term: 'Flexible', detail: 'Claude, Codex, OpenCode' },
+];
+
+const flows = [
+  { command: '/loop', detail: 'Break a goal into phases and run agents through them.' },
+  { command: '/sessions', detail: 'Search saved agent sessions and resume one.' },
+  { command: '/adversarial review', detail: 'Two CLIs debate your branch diff and leave a report.' },
+  { command: '/agents', detail: 'Insert a reusable agent brief into the focused pane.' },
+];
+
+const steps = [
+  { title: 'Add your project', body: 'Point polakapi at any local repository.' },
+  { title: 'Shape your workspace', body: 'Open shells and agent CLIs in resizable panes.' },
   {
-    number: '01',
-    title: 'Your projects stay organized.',
-    body: 'Group repositories into focused workspaces, see what is running, and jump between projects without losing the thread.',
-    signal: 'workspace / project / branch',
-  },
-  {
-    number: '02',
-    title: 'Real terminals, side by side.',
-    body: 'Open multiple PTY-backed terminal panes inside one native desktop window. Resize the layout and keep every session where you left it.',
-    signal: 'codex ∥ claude ∥ shell',
-  },
-  {
-    number: '03',
-    title: 'Agent workflows, on demand.',
-    body: 'Run loop, prompt, adversarial review, and agent flows with the CLI tools already installed on your machine.',
-    signal: '/loop → /review → done',
-  },
-  {
-    number: '04',
-    title: 'Context that survives the switch.',
-    body: 'Keep project notes, terminal layouts, and workspace state close to the work instead of scattered across windows.',
-    signal: 'state saved locally',
+    title: 'Return without rebuilding context',
+    body: 'Your layout, notes, and project organization remain ready.',
   },
 ];
 ---
@@ -36,86 +38,291 @@ const features = [
   title="polakapi — One window for every terminal"
   description="polakapi is a native desktop workspace for local terminals, projects, notes, and coding agent flows."
 >
-  <section class="hero" id="top">
-    <div class="hero-glow" aria-hidden="true"></div>
-    <div class="eyebrow"><span></span>native terminal workspace</div>
-    <h1>Every project.<br />Every terminal.<br /><em>One window.</em></h1>
-    <p class="hero-copy">
-      polakapi brings local projects, persistent terminal panes, notes, and coding agent flows into one focused desktop workspace.
-      <strong>No hidden tabs. Every active agent stays in view.</strong>
-    </p>
-    <div class="hero-actions">
-      <a class="button button-primary" href="https://github.com/rafaelje/polakapi/releases/latest" target="_blank" rel="noreferrer">
-        Download latest <span>↗</span>
-      </a>
-      <a class="button button-secondary" href="https://github.com/rafaelje/polakapi" target="_blank" rel="noreferrer">
+  <section class="bay hero" id="top" aria-labelledby="headline">
+    <div class="lettering lettering--hero" data-glazing data-lettering>
+      <h1 class="vh" id="headline">One window. Every agent in view.</h1>
+      <a class="skip-inline label" href="#hero-download">Skip the resizable headline</a>
+      <div class="lrow">
+        <span class="pair">
+          <Word text="One" class="w-one" />
+          <Mullion label="Resize the lights One and window" />
+          <Word text="window." class="w-window" />
+        </span>
+        <p class="light light--cobalt pitch">
+          polakapi brings local projects, terminal panes, notes and coding-agent flows into one desktop workspace. No
+          hidden tabs: every active agent stays in view.
+        </p>
+      </div>
+      <div class="lrow">
+        <span class="pair">
+          <Word text="Every" class="w-every" />
+          <Mullion label="Resize the lights Every and agent" />
+          <Word text="agent" class="w-agent" />
+        </span>
+        <Mullion label="Resize the lights agent and in" class="mullion--between" />
+        <span class="pair pair--last">
+          <Word text="in" class="w-in" />
+          <Mullion label="Resize the lights in and view" />
+          <Word text="view." class="w-view" />
+        </span>
+        <a
+          class="light light--amber action action--download"
+          id="hero-download"
+          href={releaseUrl}
+          target="_blank"
+          rel="noreferrer"
+        >
+          <span class="action-label">Download latest <Icon name="arrow" class="arrow" /></span>
+          <span class="action-note">GitHub releases</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="strip">
+      <p class="light strip-meta">Tauri 2 · Rust PTY · TypeScript · Linux, macOS &amp; Windows</p>
+      <p class="light strip-note">
+        Illustrative view: the sessions below are scripted for this page, not recorded. Drag any divider to resize, as
+        in the app.
+      </p>
+      <div class="light strip-control">
+        <button class="label" type="button" data-sessions-toggle hidden>
+          <Icon name="pause" class="icon-pause" />
+          <Icon name="play" class="icon-play" />
+          <span data-sessions-label>Pause sessions</span>
+        </button>
+      </div>
+      <a class="light action--source label" href={repoUrl} target="_blank" rel="noreferrer">
         View source
+        <Icon name="arrow" class="arrow" />
       </a>
     </div>
-    <p class="hero-meta">Tauri 2 · Rust PTY · TypeScript · Linux, macOS &amp; Windows</p>
+
+    <AppWindow />
   </section>
 
-  <section class="signal-strip" aria-label="Product highlights">
-    <div><strong>Native</strong><span>Tauri desktop shell</span></div>
-    <div><strong>Local</strong><span>Your tools, your machine</span></div>
-    <div><strong>Persistent</strong><span>Layouts and notes saved</span></div>
-    <div><strong>Flexible</strong><span>Claude, Codex, OpenCode</span></div>
-  </section>
-
-  <section class="workspace-section" id="workspace">
-    <div class="section-kicker"><span>fig. 01</span><span>the command center</span></div>
-    <ProductMock />
-    <p class="figure-caption">A faithful product view: every running agent, workspace, flow, and project note stays visible at once—nothing is buried behind a tab.</p>
-  </section>
-
-  <section class="features-section" id="features">
-    <header class="section-heading">
-      <div class="eyebrow"><span></span>built for uninterrupted work</div>
-      <h2>Less window management.<br /><em>More momentum.</em></h2>
-    </header>
-    <div class="feature-list">
-      {features.map((feature) => (
-        <article class="feature-row">
-          <span class="feature-number">{feature.number}</span>
-          <div class="feature-copy">
-            <h3>{feature.title}</h3>
-            <p>{feature.body}</p>
-          </div>
-          <div class="feature-signal"><i></i>{feature.signal}</div>
-        </article>
-      ))}
+  <section class="bay bay--statement" aria-labelledby="h-tab">
+    <div class="light light--cobalt statement">
+      <h2 id="h-tab">No agent hides behind a tab.</h2>
+      <p>
+        Run Claude Code, Codex, OpenCode or a plain shell side by side. Every active session keeps its own pane, so the
+        one waiting for you is the one you can already see.
+      </p>
     </div>
+    <div class="light light--amber light--quiet" aria-hidden="true"></div>
+    <dl class="light schedule">
+      {
+        facts.map((fact) => (
+          <div>
+            <dt>{fact.term}</dt>
+            <dd>{fact.detail}</dd>
+          </div>
+        ))
+      }
+    </dl>
   </section>
 
-  <section class="workflow-section" id="workflow">
-    <div class="workflow-copy">
-      <div class="eyebrow"><span></span>one simple loop</div>
-      <h2>Open. Run.<br /><em>Keep moving.</em></h2>
+  <section class="bay bay--features" id="features" aria-labelledby="h-features">
+    <div class="light features-head">
+      <h2 id="h-features">Less window management. More momentum.</h2>
+      <p>Built for uninterrupted work: projects, terminals, agent flows and notes share one frame.</p>
+    </div>
+
+    <article class="feature feature--panes">
+      <div class="light feature-copy">
+        <h3>Real terminals, side by side.</h3>
+        <p>
+          Open multiple PTY-backed terminal panes inside one native desktop window. Resize the layout and keep every
+          session where you left it.
+        </p>
+      </div>
+      <div class="feature-view view-panes">
+        <div class="view-split" aria-hidden="true">
+          <div class="app-pane app-pane--claude is-focused">
+            <div class="app-pane-header"><span class="app-badge">Claude</span><span class="app-pane-title">claude</span></div>
+          </div>
+          <div class="app-pane app-pane--codex">
+            <div class="app-pane-header"><span class="app-badge">Codex</span><span class="app-pane-title">codex</span></div>
+          </div>
+          <div class="app-pane app-pane--shell">
+            <div class="app-pane-header"><span class="app-badge">Shell</span><span class="app-pane-title">shell</span></div>
+          </div>
+        </div>
+        <dl class="view-keys">
+          <div>
+            <dt><kbd>Cmd</kbd><kbd>D</kbd></dt>
+            <dd>Split left and right</dd>
+          </div>
+          <div>
+            <dt><kbd>Cmd</kbd><kbd>Shift</kbd><kbd>D</kbd></dt>
+            <dd>Split top and bottom</dd>
+          </div>
+          <div>
+            <dt><kbd>Cmd</kbd><kbd>Option</kbd><kbd>Arrow</kbd></dt>
+            <dd>Focus the next pane</dd>
+          </div>
+        </dl>
+        <p class="view-keys-note">
+          Shortcuts shown for macOS. On Windows and Linux, Ctrl + Shift + arrow keys move focus between panes.
+        </p>
+      </div>
+    </article>
+
+    <article class="feature feature--projects">
+      <div class="light feature-copy">
+        <h3>Your projects stay organized.</h3>
+        <p>
+          Group repositories into focused workspaces, see what is running, and jump between projects without losing the
+          thread.
+        </p>
+      </div>
+      <div class="feature-view view-tree" aria-hidden="true">
+        <div class="app-rail-title"><span>workspaces</span></div>
+        <div class="app-ws">
+          <Icon name="chevron" class="app-ws-chevron" />
+          <span class="app-ws-name">studio</span>
+        </div>
+        <div class="app-project-row is-active" data-activity="working">
+          <i class="app-dot"></i>
+          <span class="app-project-label">
+            <span class="app-project-name">polakapi</span>
+            <span class="app-project-path">~/code/polakapi</span>
+          </span>
+          <span class="app-count">4</span>
+        </div>
+        <div class="app-project-row" data-activity="ready">
+          <i class="app-dot"></i>
+          <span class="app-project-label">
+            <span class="app-project-name">api-service</span>
+            <span class="app-project-path">~/code/api-service</span>
+          </span>
+          <span class="app-count">1</span>
+        </div>
+        <div class="app-ws app-ws--closed">
+          <Icon name="chevron" class="app-ws-chevron" />
+          <span class="app-ws-name">experiments</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="feature feature--flows">
+      <div class="light feature-copy">
+        <h3>Agent workflows, on demand.</h3>
+        <p>
+          Run loop, sessions, adversarial review, and agent flows with the CLI tools already installed on your machine.
+        </p>
+      </div>
+      <dl class="feature-view view-flows">
+        {
+          flows.map((flow) => (
+            <div>
+              <dt class="app-flow">{flow.command}</dt>
+              <dd>{flow.detail}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </article>
+
+    <article class="feature feature--notes">
+      <div class="light feature-copy">
+        <h3>Context that survives the switch.</h3>
+        <p>
+          Keep project notes, terminal layouts, and workspace state close to the work instead of scattered across
+          windows.
+        </p>
+      </div>
+      <div class="feature-view view-notes" aria-hidden="true">
+        <div class="app-tabs">
+          <span class="app-tab is-active">notes</span>
+          <span class="app-tab">shell</span>
+          <span class="app-tab">usage</span>
+        </div>
+        <p class="app-note">Ship the project switcher, then run /adversarial review on the branch before the release.</p>
+        <p class="view-notes-foot">Saved locally with the workspace.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="bay bay--workflow" id="workflow" aria-labelledby="h-workflow">
+    <div class="light light--amber workflow-head">
+      <h2 id="h-workflow"><span>Open.</span> <span>Run.</span> <span>Keep moving.</span></h2>
       <p>polakapi stays out of the way while keeping the pieces of active development visible and within reach.</p>
     </div>
-    <ol class="workflow-steps">
-      <li><span>01</span><div><strong>Add your project</strong><p>Point polakapi at any local repository.</p></div></li>
-      <li><span>02</span><div><strong>Shape your workspace</strong><p>Open shells and agent CLIs in resizable panes.</p></div></li>
-      <li><span>03</span><div><strong>Return without rebuilding context</strong><p>Your layout, notes, and project organization remain ready.</p></div></li>
+    <ol class="steps">
+      {
+        steps.map((step, index) => (
+          <li class="light step">
+            <span class="step-n" aria-hidden="true">
+              {index + 1}
+            </span>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+            <div class:list={['mini', `mini--${index + 1}`]} aria-hidden="true">
+              {index === 0 && <i />}
+              {index > 0 && (
+                <>
+                  <i class="is-amber" />
+                  <i class="is-cobalt" />
+                  <i />
+                </>
+              )}
+              {index === 2 && <i />}
+            </div>
+          </li>
+        ))
+      }
     </ol>
   </section>
 
-  <section class="install-section">
-    <div>
-      <div class="eyebrow"><span></span>source available</div>
-      <h2>Your terminal stack,<br /><em>finally together.</em></h2>
-      <p>Download the latest release or inspect every line on GitHub.</p>
+  <section class="bay bay--download" id="download" aria-labelledby="h-download">
+    <div class="lettering lettering--close" data-lettering>
+      <h2 class="vh" id="h-download">Every project. Every terminal. One window.</h2>
+      <div class="lrow">
+        <span class="pair">
+          <Word text="Every" class="c-every" />
+          <Word text="project." class="c-project" />
+        </span>
+      </div>
+      <div class="lrow">
+        <span class="pair">
+          <Word text="Every" class="c-every-2" />
+          <Word text="terminal." class="c-terminal" />
+        </span>
+      </div>
+      <div class="lrow">
+        <span class="pair">
+          <Word text="One" class="w-one" />
+          <Word text="window." class="w-window" />
+        </span>
+        <a class="light light--amber action action--download" href={releaseUrl} target="_blank" rel="noreferrer">
+          <span class="action-label">Download latest <Icon name="arrow" class="arrow" /></span>
+          <span class="action-note">GitHub releases</span>
+        </a>
+      </div>
     </div>
-    <div class="install-panel">
-      <span class="install-label">latest release</span>
-      <div class="command-box">
-        <code><b>$</b>{installCommand}</code>
-        <CopyButton value={installCommand} client:load />
+
+    <div class="install">
+      <div class="light install-copy">
+        <h3>Your terminal stack, finally together.</h3>
+        <p>Download the latest release or inspect every line on GitHub.</p>
       </div>
-      <div class="install-links">
-        <a href="https://github.com/rafaelje/polakapi/releases/latest" target="_blank" rel="noreferrer">Browse downloads ↗</a>
-        <a href="https://github.com/rafaelje/polakapi" target="_blank" rel="noreferrer">Read the source ↗</a>
+      <div class="light light--lead command">
+        <p class="command-caption">Or fetch the latest release with the GitHub CLI:</p>
+        <div class="command-line">
+          <code><span class="command-prompt" aria-hidden="true">$</span><span id="install-command">{installCommand}</span></code>
+          <CopyButton value={installCommand} fallbackTargetId="install-command" client:load />
+        </div>
       </div>
+    </div>
+
+    <div class="install-links">
+      <a class="light label" href={releaseUrl} target="_blank" rel="noreferrer">
+        Browse downloads <Icon name="arrow" class="arrow" />
+      </a>
+      <a class="light label" href={repoUrl} target="_blank" rel="noreferrer">
+        Read the source <Icon name="arrow" class="arrow" />
+      </a>
+      <p class="light">MIT licensed · Linux, macOS &amp; Windows</p>
     </div>
   </section>
 </BaseLayout>

@@ -1,0 +1,257 @@
+---
+/**
+ * An illustrative rendering of the polakapi window. The layout follows the real app
+ * (toolbar, workspaces rail, project toolbar, pane grid, agents flow rail, notes panel);
+ * the sessions are written for this page and replayed by src/scripts/sessions.ts.
+ * Nothing here is a recording, a version claim or a measurement.
+ */
+import Icon from './Icon.astro';
+import Mullion from './Mullion.astro';
+
+type LineKind = 'prompt' | 'cmd' | 'step' | 'ok' | 'out' | 'dim';
+type Line = [kind: LineKind, text: string];
+type Task = Line[];
+
+interface Pane {
+  id: 'claude' | 'codex' | 'shell' | 'opencode';
+  badge: string;
+  title: string;
+  focused?: boolean;
+  tasks: Task[];
+}
+
+const panes: Record<Pane['id'], Pane> = {
+  claude: {
+    id: 'claude',
+    badge: 'Claude',
+    title: 'claude',
+    focused: true,
+    tasks: [
+      [
+        ['prompt', 'add fuzzy matching to the project switcher'],
+        ['step', 'Read src/modules/workspaces/command-palette-list.ts'],
+        ['step', 'Edit src/modules/workspaces/filter.ts'],
+        ['step', 'Run pnpm vitest filter'],
+        ['ok', 'Tests pass'],
+        ['out', 'Projects now rank by how closely the query matches.'],
+      ],
+      [
+        ['prompt', 'keep the palette open after a selection'],
+        ['step', 'Read src/modules/workspaces/command-palette.ts'],
+        ['step', 'Edit src/modules/workspaces/command-palette.ts'],
+        ['ok', 'Tests pass'],
+        ['out', 'The palette stays open until Escape.'],
+      ],
+    ],
+  },
+  codex: {
+    id: 'codex',
+    badge: 'Codex',
+    title: 'codex',
+    tasks: [
+      [
+        ['prompt', 'review the diff on feat/project-switcher'],
+        ['step', 'git diff main...HEAD'],
+        ['step', 'filter.ts: equal scores keep insertion order'],
+        ['out', 'One suggestion: break ties by project name.'],
+        ['ok', 'Nothing blocking'],
+      ],
+      [
+        ['prompt', 'does filter.test.ts cover an empty query?'],
+        ['step', 'Read src/modules/workspaces/filter.test.ts'],
+        ['out', 'Yes. An empty query returns every project.'],
+      ],
+    ],
+  },
+  shell: {
+    id: 'shell',
+    badge: 'Shell',
+    title: 'pnpm tauri dev',
+    tasks: [
+      [
+        ['cmd', 'pnpm tauri dev'],
+        ['dim', 'vite dev server ready'],
+        ['dim', 'Compiling polakapi'],
+        ['dim', 'Running target/debug/polakapi'],
+        ['out', 'hmr update src/modules/workspaces/filter.ts'],
+      ],
+      [
+        ['out', 'hmr update src/modules/workspaces/command-palette.ts'],
+        ['out', 'hmr update src/modules/workspaces/filter.ts'],
+      ],
+    ],
+  },
+  opencode: {
+    id: 'opencode',
+    badge: 'Opencode',
+    title: 'opencode',
+    tasks: [
+      [
+        ['prompt', 'draft release notes from the last five commits'],
+        ['step', 'git log --oneline -5'],
+        ['step', 'Write docs/release-notes.md'],
+        ['out', 'Draft saved: five entries, grouped by feature and fix.'],
+      ],
+      [
+        ['prompt', 'shorten the summary to two sentences'],
+        ['step', 'Edit docs/release-notes.md'],
+        ['ok', 'Done'],
+      ],
+    ],
+  },
+};
+
+const columns: Pane['id'][][] = [
+  ['claude', 'shell'],
+  ['codex', 'opencode'],
+];
+
+const flows = ['/loop', '/sessions', '/adversarial review', '/agents'];
+---
+
+<figure class="app" id="workspace" aria-labelledby="app-caption" data-sessions>
+  <figcaption class="vh" id="app-caption">
+    Illustration of the polakapi window: a workspaces sidebar, four terminal panes running Claude, Codex, a shell and
+    OpenCode at the same time, the agents flow panel and project notes. The sessions are scripted for this page.
+  </figcaption>
+  <div class="app-window">
+    <div class="app-toolbar" aria-hidden="true">
+      <span class="app-crumb">
+        <span class="app-crumb-ws">studio</span>
+        <span class="app-crumb-sep">/</span>
+        <span class="app-crumb-project">polakapi</span>
+      </span>
+      <span class="app-spacer"></span>
+      <span class="app-switch">Active only<i></i></span>
+      <span class="app-toggles">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+          <rect x="1.5" y="3.5" width="13" height="9" rx="1.5"></rect>
+          <rect x="3" y="5" width="3" height="6" fill="currentColor" stroke="none"></rect>
+        </svg>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+          <rect x="1.5" y="3.5" width="13" height="9" rx="1.5"></rect>
+          <rect x="3" y="9" width="10" height="2.5" fill="currentColor" stroke="none"></rect>
+        </svg>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+          <rect x="1.5" y="3.5" width="13" height="9" rx="1.5"></rect>
+          <rect x="10" y="5" width="3" height="6" fill="currentColor" stroke="none"></rect>
+        </svg>
+        <svg class="is-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M9 1.5 4 9.5h3.2L6 14.5l6-8H8.8L9 1.5z" stroke-linejoin="round"></path>
+        </svg>
+      </span>
+    </div>
+
+    <div class="app-main">
+      <div class="app-rail app-rail--left" aria-hidden="true">
+        <div class="app-rail-title"><span>workspaces</span><Icon name="plus" class="app-rail-add" /></div>
+        <div class="app-ws">
+          <Icon name="chevron" class="app-ws-chevron" />
+          <span class="app-ws-name">studio</span>
+        </div>
+        <div class="app-project-row is-active" data-activity="working">
+          <i class="app-dot"></i>
+          <span class="app-project-label">
+            <span class="app-project-name">polakapi</span>
+            <span class="app-project-path">~/code/polakapi</span>
+          </span>
+          <span class="app-activity">Running</span>
+          <span class="app-count">4</span>
+        </div>
+        <div class="app-project-row" data-activity="ready">
+          <i class="app-dot"></i>
+          <span class="app-project-label">
+            <span class="app-project-name">api-service</span>
+            <span class="app-project-path">~/code/api-service</span>
+          </span>
+          <span class="app-activity">Ready</span>
+          <span class="app-count">1</span>
+        </div>
+        <div class="app-project-row" data-activity="idle">
+          <i class="app-dot"></i>
+          <span class="app-project-label">
+            <span class="app-project-name">docs-site</span>
+            <span class="app-project-path">~/code/docs-site</span>
+          </span>
+        </div>
+        <div class="app-ws app-ws--closed">
+          <Icon name="chevron" class="app-ws-chevron" />
+          <span class="app-ws-name">experiments</span>
+        </div>
+      </div>
+
+      <div class="app-col">
+        <div class="app-layout">
+          <div class="app-project">
+            <div class="app-ptoolbar" aria-hidden="true">
+              <span class="app-start"><span>Start Claude</span><Icon name="chevron" /></span>
+              <span class="app-spacer"></span>
+              <span class="app-status">4 running</span>
+              <span class="app-btn app-btn--wide"><Icon name="pause" />Suspend all</span>
+              <span class="app-btn"><Icon name="dots" /></span>
+            </div>
+
+            <div class="app-grid" data-glazing>
+              {
+                columns.map((column, columnIndex) => (
+                  <>
+                    {columnIndex > 0 && <Mullion label="Resize the left and right terminal panes" class="app-gutter" />}
+                    <div class="app-split" data-light>
+                      {column.map((id, paneIndex) => {
+                        const pane = panes[id];
+                        return (
+                          <>
+                            {paneIndex > 0 && (
+                              <Mullion
+                                orientation="horizontal"
+                                label={`Resize the ${panes[column[paneIndex - 1]].badge} and ${pane.badge} panes`}
+                                class="app-gutter"
+                              />
+                            )}
+                            <div class:list={['app-pane', `app-pane--${pane.id}`, pane.focused && 'is-focused']} data-light>
+                              <div class="app-pane-header" aria-hidden="true">
+                                <span class="app-badge">{pane.badge}</span>
+                                <span class="app-pane-title">{pane.title}</span>
+                                <Icon name="dots" />
+                                <Icon name="close" />
+                              </div>
+                              <div class="app-term" aria-hidden="true" data-session={pane.id}>
+                                <div class="app-lines">
+                                  {pane.tasks.map((task, taskIndex) =>
+                                    task.map(([kind, text], lineIndex) => (
+                                      <div class:list={['t', `t--${kind}`]} data-kind={kind} data-task-start={lineIndex === 0 ? '' : undefined} hidden={taskIndex > 0}>{text}</div>
+                                    )),
+                                  )}
+                                </div>
+                              </div>
+                            </div>
+                          </>
+                        );
+                      })}
+                    </div>
+                  </>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="app-rail app-rail--right" aria-hidden="true">
+            <div class="app-rail-title"><span>agents flow</span></div>
+            <div class="app-flows">
+              {flows.map((flow) => <span class="app-flow">{flow}</span>)}
+            </div>
+          </div>
+        </div>
+
+        <div class="app-notes" aria-hidden="true">
+          <div class="app-tabs">
+            <span class="app-tab is-active">notes</span>
+            <span class="app-tab">shell</span>
+            <span class="app-tab">usage</span>
+          </div>
+          <p class="app-note">Ship the project switcher, then run /adversarial review on the branch before the release.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</figure>

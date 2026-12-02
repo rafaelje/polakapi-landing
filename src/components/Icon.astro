@@ -1,0 +1,40 @@
+---
+/**
+ * The page's icon set: authored on a 16px grid with one 1.5px round stroke.
+ */
+interface Props {
+  name: 'arrow' | 'github' | 'menu' | 'chevron' | 'dots' | 'close' | 'pause' | 'play' | 'plus';
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+---
+
+{
+  name === 'github' ? (
+    <svg class={className} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M12 2C6.48 2 2 6.59 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.9c-2.78.62-3.37-1.22-3.37-1.22-.45-1.19-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.86.09-.66.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.96a9.3 9.3 0 0 1 2.5.35c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.89v2.82c0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.25C22 6.59 17.52 2 12 2Z" />
+    </svg>
+  ) : (
+    <svg
+      class={className}
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {name === 'arrow' && <path d="M4.5 11.5 11.5 4.5M5.75 4.5h5.75v5.75" />}
+      {name === 'menu' && <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" />}
+      {name === 'chevron' && <path d="m4 6 4 4 4-4" />}
+      {name === 'dots' && <path d="M8 3.5v.01M8 8v.01M8 12.5v.01" />}
+      {name === 'close' && <path d="m4.5 4.5 7 7m0-7-7 7" />}
+      {name === 'pause' && <path d="M5.5 3.5v9m5-9v9" />}
+      {name === 'play' && <path d="M5 3.5v9l7.5-4.5Z" />}
+      {name === 'plus' && <path d="M8 3.5v9M3.5 8h9" />}
+    </svg>
+  )
+}

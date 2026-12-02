@@ -1,0 +1,428 @@
+/*
+ * The frame. The body is lead; lights are set into it and the gaps between them are the mullions.
+ */
+
+.frame {
+  max-width: var(--frame-max);
+  margin-inline: auto;
+  padding-inline: var(--came);
+}
+
+main {
+  display: grid;
+  gap: var(--came);
+}
+
+.bay {
+  display: grid;
+  gap: var(--came);
+  min-width: 0;
+}
+
+/* A light: one pane of glass. One light direction for the whole window, top left. */
+.light {
+  position: relative;
+  min-width: 0;
+  background: linear-gradient(152deg, var(--sheen), transparent 36%, transparent 66%, var(--shade)) var(--glass);
+  color: var(--ink);
+}
+
+a.light,
+button.light {
+  text-decoration: none;
+  transition: background-color var(--t-fast) ease-out;
+}
+
+a.light:hover,
+button.light:hover {
+  background-color: var(--glass-lit);
+}
+
+a.light:active,
+button.light:active {
+  background-color: color-mix(in oklab, var(--glass) 90%, var(--lead-day));
+}
+
+a.light:focus-visible,
+button.light:focus-visible {
+  outline-offset: -6px;
+}
+
+/* A light that holds nothing: colour and proportion only. */
+.light--quiet {
+  min-height: 3rem;
+}
+
+.arrow {
+  width: 0.95em;
+  height: 0.95em;
+  transition: transform var(--t-state) var(--ease-out);
+}
+
+a:hover > .arrow,
+a:focus-visible > .arrow {
+  transform: translate(0.12em, -0.12em);
+}
+
+/*
+ * Mullions. Each is the gap between two lights. Once the glazing script has upgraded one to a
+ * separator it gains a wider grab area, a latch mark that says "this one moves", and a lit state.
+ */
+.mullion {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 var(--came);
+  align-self: stretch;
+}
+
+.mullion[role='separator'] {
+  --latch: color-mix(in oklab, var(--milk) 50%, var(--lead));
+  background: linear-gradient(var(--latch), var(--latch)) center / 2px 1.25rem no-repeat;
+  cursor: col-resize;
+  touch-action: pan-y;
+}
+
+.mullion[role='separator']::before {
+  position: absolute;
+  inset: 0 -0.5rem;
+  content: '';
+}
+
+.mullion[role='separator']::after {
+  position: absolute;
+  inset: 0;
+  background: var(--amber);
+  content: '';
+  opacity: 0;
+  transition: opacity var(--t-fast) ease-out;
+}
+
+.mullion[role='separator']:hover::after,
+.mullion[role='separator']:focus-visible::after,
+.mullion.is-dragging::after {
+  opacity: 1;
+}
+
+.mullion:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.mullion--row[role='separator'] {
+  background-size: 1.25rem 2px;
+  cursor: row-resize;
+  touch-action: pan-x;
+}
+
+.mullion--row[role='separator']::before {
+  inset: -0.5rem 0;
+}
+
+/* The head rail: a transom of small lights that stays at the top of the window. */
+.rail {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  gap: var(--came);
+  padding-block: var(--came);
+  background: var(--lead);
+}
+
+.rail > *,
+.rail-nav > a {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  height: var(--rail-h);
+  padding-inline: var(--s-4);
+  background: var(--glass);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.rail a,
+.rail-menu-button {
+  transition: background-color var(--t-fast) ease-out;
+}
+
+.rail a:hover,
+.rail-menu-button:hover {
+  background-color: var(--glass-lit);
+}
+
+.rail a:focus-visible,
+.rail button:focus-visible {
+  outline-offset: -5px;
+}
+
+.rail-brand {
+  gap: var(--s-3);
+  padding-inline: var(--s-4) var(--s-5);
+}
+
+.rail-brand strong {
+  font-size: 1.1875rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.mark {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.rail-nav {
+  /* On wide screens the popover attribute is inert and the links sit in the rail as lights. */
+  display: contents;
+  color: inherit;
+}
+
+.rail > .rail-filler {
+  flex: 1;
+  padding: 0;
+}
+
+.rail > .rail-menu-button {
+  display: none;
+}
+
+.rail > .rail-theme {
+  width: 8.75rem;
+  padding: 0;
+}
+
+.rail > .rail-download {
+  --glass: var(--amber);
+  --ink: var(--lead-day);
+  --ring: var(--lead-day);
+  --glass-lit: color-mix(in oklab, var(--amber) 84%, white);
+  padding-inline: var(--s-5);
+}
+
+.rail-github svg {
+  width: 1.0625rem;
+  height: 1.0625rem;
+  fill: currentColor;
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  width: 100%;
+  height: 100%;
+  padding-inline: var(--s-3);
+  transition: background-color var(--t-fast) ease-out;
+}
+
+.theme-toggle:hover {
+  background-color: var(--glass-lit);
+}
+
+.theme-toggle svg {
+  width: 1.0625rem;
+  height: 1.0625rem;
+}
+
+/* The sill: the window's close. Lead, with pale lettering. */
+.sill {
+  --glass: var(--lead);
+  --ink: var(--milk);
+  --ring: var(--amber);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-5) var(--s-6);
+  padding: var(--s-6) var(--pad) var(--s-7);
+  color: var(--ink);
+}
+
+.sill-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  text-decoration: none;
+}
+
+.sill-brand strong {
+  font-size: 1.1875rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.sill p {
+  color: var(--ink-soft);
+}
+
+.sill-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+}
+
+.sill-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+
+.sill-links a:hover {
+  color: var(--amber);
+}
+
+@media (max-width: 68rem) {
+  .rail-github > span {
+    display: none;
+  }
+
+  .rail > .rail-theme {
+    width: var(--rail-h);
+  }
+
+  .theme-toggle {
+    padding: 0;
+  }
+
+  .theme-toggle > span {
+    display: none;
+  }
+}
+
+@media (max-width: 58rem) {
+  .rail > .rail-menu-button {
+    display: flex;
+  }
+
+  /* The section links become a popover that drops from the rail as a short stack of lights. */
+  .rail-nav {
+    position: fixed;
+    inset: calc(var(--rail-h) + 2 * var(--came)) var(--came) auto;
+    display: none;
+    gap: var(--came);
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0 0 var(--came);
+    border: 0;
+    background: var(--lead);
+    overflow: visible;
+  }
+
+  .rail-nav:popover-open {
+    display: grid;
+  }
+
+  .rail-nav::backdrop {
+    background: color-mix(in oklab, var(--lead) 55%, transparent);
+  }
+
+  .rail-nav > a {
+    height: 3rem;
+    padding-inline: var(--s-4);
+  }
+}
+
+@media (max-width: 46rem) {
+  .sill {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: var(--s-6);
+  }
+}
+
+@media (max-width: 36rem) {
+  .rail > :not(.rail-nav) {
+    padding-inline: var(--s-3);
+  }
+
+  .rail > .rail-theme {
+    width: 2.75rem;
+    padding: 0;
+  }
+
+  .rail > .rail-github {
+    display: none;
+  }
+
+  .rail-brand {
+    gap: var(--s-2);
+  }
+
+  .rail > .rail-menu-button {
+    justify-content: center;
+    width: 2.75rem;
+    padding: 0;
+  }
+
+  .rail-menu-button > span {
+    display: none;
+  }
+
+  .rail-download > .arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 21.5rem) {
+  .rail-brand > .mark {
+    display: none;
+  }
+}
+
+/* Without popover support the links simply sit under the rail. */
+@supports not selector(:popover-open) {
+  @media (max-width: 58rem) {
+    :root {
+      /* The second row is 3rem; retain one came of clearance below the full rail. */
+      scroll-padding-top: calc(var(--rail-h) + 3rem + 4 * var(--came));
+    }
+
+    .rail {
+      flex-wrap: wrap;
+    }
+
+    .rail-nav {
+      position: static;
+      display: flex;
+      flex: 0 0 100%;
+      order: 9;
+      padding: 0;
+    }
+
+    .rail-nav > a {
+      flex: 1;
+      justify-content: center;
+    }
+
+    .rail > .rail-menu-button {
+      display: none;
+    }
+  }
+}
+
+.rail-menu-button svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Forced colours replace every glass with the system canvas, so the frame is drawn as borders. */
+@media (forced-colors: active) {
+  .light,
+  .rail > *,
+  .rail-nav > a,
+  .word {
+    border: 1px solid CanvasText;
+  }
+
+  .mullion[role='separator'] {
+    background: ButtonText;
+  }
+
+  .mullion[role='separator']::after {
+    background: Highlight;
+  }
+}

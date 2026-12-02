@@ -10,9 +10,10 @@ Key facts:
 - Supported desktop platforms are Linux, macOS, and Windows.
 - The desktop shell uses Tauri 2; Rust and `portable-pty` manage PTY processes; TypeScript, Vite, and xterm.js power the interface.
 - Workspace layout and project notes are persisted locally through the Tauri store plugin.
+- The agents flow panel opens four commands: `/loop`, `/sessions`, `/adversarial review`, and `/agents`.
 - The canonical product name is `polakapi`, always written in lowercase.
 
-Last reviewed: 2026-08-08.
+Last reviewed: 2026-12-02.
 
 ## Product
 

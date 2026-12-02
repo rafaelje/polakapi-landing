@@ -1,0 +1,11 @@
+---
+/** One lettered light. The capitals are decorative; the heading text lives beside the row. */
+interface Props {
+  text: string;
+  class?: string;
+}
+
+const { text, class: className } = Astro.props;
+---
+
+<span class:list={['light', 'word', className]} data-light><span data-fit aria-hidden="true">{text}</span></span>
